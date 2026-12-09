@@ -81,10 +81,20 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #141
                 <button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
               </sc-for>
             </div>
-            <label for="tx-cat" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">دسته</label>
-            <select id="tx-cat" value="{{cat}}" onChange="{{onCat}}" style="height:44px;padding:0 12px;border-radius:12px;border:1px solid #CFC8BC;background:#FFFFFF;color:#141414;font-family:inherit;font-size:14px">
-              <sc-for list="{{catOpts}}" as="o" hint-placeholder-count="10"><option value="{{o.v}}">{{o.l}}</option></sc-for>
-            </select>
+            <div style="position:relative" onKeyDown="{{catKey}}">
+              <button type="button" id="tx-cat" aria-label="دسته" aria-haspopup="listbox" aria-expanded="{{catOpenStr}}" onClick="{{toggleCat}}" style="{{catBtnStyle}}">
+                <span style="display:flex;flex-direction:row;align-items:center;gap:8px"><span style="font-size:12px;color:#6B665F">دسته</span><span style="font-weight:600">{{catLabel}}</span></span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{catChev}}"><path d="M6 9l6 6 6-6"></path></svg>
+              </button>
+              <sc-if value="{{catOpen}}" hint-placeholder-val="{{ false }}">
+                <div onClick="{{closeCat}}" style="position:fixed;inset:0;z-index:30"></div>
+                <div role="listbox" aria-label="دسته" style="position:absolute;top:52px;right:0;left:0;z-index:31;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:16px;background:#FFFFFF;border:1px solid #E6E1D8;box-shadow:0 20px 40px -20px rgba(60,44,28,.45)">
+                  <sc-for list="{{catOpts}}" as="o" hint-placeholder-count="10">
+                    <button type="button" role="option" class="row" aria-selected="{{o.on}}" onClick="{{o.pick}}" style="{{o.style}}"><span>{{o.l}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{o.chk}}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
           </div>
           <a href="Import.dc.html" style="display:flex;flex-direction:row;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:#FFFFFF;color:#141414;text-decoration:none;box-shadow:0 8px 24px -18px rgba(60,44,28,.35)">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"></path></svg>
@@ -293,7 +303,17 @@ class Component extends DCLogic {
       drill, notDrill: !drill,
       hasData: list,
       tabs, cat: s.cat,
-      catOpts: [{ v: 'all', l: 'همه‌ی دسته‌ها' }, ...CATS.map(([v, l]) => ({ v, l }))],
+      catOpts: [{ v: 'all', l: 'همه‌ی دسته‌ها' }, ...CATS.map(([v, l]) => ({ v, l }))].map(o => { const on = o.v === s.cat; return { ...o, on: on ? 'true' : 'false',
+        pick: () => this.setState({ cat: o.v, catOpen: false }),
+        chk: 'flex:none;color:#141414;' + (on ? '' : 'visibility:hidden'),
+        style: 'display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 12px;border:0;border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;text-align:right;color:#141414;' + (on ? 'background:#F1EEE8;font-weight:700' : 'background:transparent;font-weight:500') }; }),
+      catOpen: !!s.catOpen, catOpenStr: s.catOpen ? 'true' : 'false',
+      catLabel: s.cat === 'all' ? 'همه‌ی دسته‌ها' : CN[s.cat],
+      catChev: 'flex:none;color:#4A463F;transition:transform .2s;' + (s.catOpen ? 'transform:rotate(180deg)' : ''),
+      catBtnStyle: 'display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;width:100%;height:44px;padding:0 12px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:14px;color:#141414;background:#FFFFFF;border:1px solid ' + (s.catOpen ? '#141414;box-shadow:0 0 0 3px rgba(20,20,20,.08)' : '#CFC8BC'),
+      toggleCat: () => this.setState({ catOpen: !s.catOpen }),
+      closeCat: () => this.setState({ catOpen: false }),
+      catKey: (e) => { if (e.key === 'Escape' && s.catOpen) { e.stopPropagation(); this.setState({ catOpen: false }); } },
       onCat: (e) => this.setState({ cat: e.target.value }),
       days,
       showList: list && days.length > 0,
