@@ -116,7 +116,7 @@ input[type=range]{accent-color:#F3F1EC}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { i: 0, playing: true, speed: 1 };
+    this.state = { i: 0, playing: false, speed: 1 };
     const CK = { 0: false, 1: false, 2: true, 3: true, 4: false, 5: true, 6: true };
     this.CH = ['۰ · اولین استفاده', '۱ · داشبورد', '۲ · ثبت سریع', '۳ · تراکنش‌ها', '۴ · صورت‌حساب بانک', '۵ · بودجه', '۶ · گزارش‌ها', '۷ · تنظیمات'];
     this.S = [
@@ -211,5 +211,6 @@ class Component extends DCLogic {
 }
 </script>
 <script src="./fit.js"></script>
+<script src="./intro.js"></script>
 </body>
 </html>
