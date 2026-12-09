@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>داشبورد · بدون اینترنت</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="min-height:1400px;background:#F3F1EC">
+  <dc-import name="Main" demo="{{demo}}" hint-size="100%,1400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() { return { demo: {"view":"offline"} }; }
+}
+</script>
+</body>
+</html>

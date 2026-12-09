@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>وارد کردن صورت‌حساب</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Vazirmatn';src:url(./_blob/53d0e68f5bc0de675dbf77ef67ad4135) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url(./_blob/b973a8a2dedde4129dd2155921690279) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url(./_blob/a8b5ea1d3ee6c95cc534a9c38dc695a4) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url(./_blob/617090c9e8aa737fcf257ca069e1fe2f) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url(./_blob/c2a78c27452df3fde7d855d5c60b222e) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Estedad';src:url(./_blob/6442a2d0942aa239a5da9d2601cd4830) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Estedad';src:url(./_blob/2c04e5c2e81c4602367566b190a7c099) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Estedad';src:url(./_blob/dc7c069d3101a97b1247c19a593c3937) format('woff2');font-weight:900;font-display:swap}
+body{margin:0;font-family:'Vazirmatn',system-ui,sans-serif}
+h1,.hd{font-family:'Estedad','Vazirmatn',system-ui,sans-serif !important;letter-spacing:0}
+h1{font-weight:800 !important}
+a{color:#141414}a:hover{color:#000}
+.tn{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.z{opacity:.6;font-weight:400}
+.row:hover{background:#F7F5F0}
+.lift:hover{transform:translateY(-2px)}
+input::placeholder{color:#8A847A}
+input:focus,select:focus{outline:none}
+.fld:focus-within{border-color:#141414 !important;box-shadow:0 0 0 3px rgba(20,20,20,.08)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.drop:hover{border-color:#141414 !important;background:#FFFFFF !important}
+.bank:hover{border-color:#141414 !important}
+</style>
+</helmet>
+
+
+<div dir="rtl" style="min-height:1100px;background:#F3F1EC;color:#141414;font-family:'Vazirmatn',system-ui,sans-serif">
+  <dc-import name="TopNav" active="transactions" hint-size="100%,72px"></dc-import>
+
+  <div style="max-width:1440px;margin:0 auto;box-sizing:border-box;padding:48px 64px 72px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:48px 64px">
+    <aside style="flex:0 1 340px;min-width:280px;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a href="Transactions.dc.html" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#4A463F;text-decoration:none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          تراکنش‌ها
+        </a>
+        <h1 style="margin:0;font-size:28px;font-weight:700;line-height:1.4">وارد کردن صورت‌حساب</h1>
+        <p style="margin:0;font-size:16px;line-height:1.8;color:#3B3833">پیامک بانک روی گوشی است. روی دسکتاپ، فایل اکسل اینترنت‌بانک همان کار را یک‌جا می‌کند.</p>
+      </div>
+      <ol aria-label="مراحل" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+          <li aria-current="{{s.cur}}" style="{{s.style}}"><span aria-hidden="true" style="{{s.dot}}">{{s.n}}</span>{{s.t}}</li>
+        </sc-for>
+      </ol>
+      <div style="display:flex;flex-direction:row;align-items:flex-start;gap:10px;padding:14px 16px;border-radius:16px;background:#E9E4DB;font-size:14px;line-height:1.7;color:#3B3833">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:3px"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"></path></svg>
+        فایل روی همین دستگاه خوانده می‌شود و جایی فرستاده یا نگه داشته نمی‌شود.
+      </div>
+    </aside>
+
+    <main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+      <sc-if value="{{isPick}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <button type="button" class="drop" onClick="{{goReview}}" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:56px 24px;border-radius:24px;border:2px dashed #BDB6AA;background:#FBFAF7;color:#141414;font-family:inherit;cursor:pointer">
+            <span aria-hidden="true" style="width:56px;height:56px;border-radius:16px;background:#141414;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg></span>
+            <span style="font-size:20px;font-weight:700">فایل را اینجا بکش و رها کن، یا کلیک کن و انتخابش کن</span>
+            <span style="font-size:14px;color:#4A463F">xlsx یا csv · تا ۵ مگابایت</span>
+          </button>
+          <section aria-labelledby="bk" style="display:flex;flex-direction:column;gap:12px">
+            <h2 id="bk" style="margin:0;font-size:16px;font-weight:700">فایل را از کجای اینترنت‌بانک بگیرم؟</h2>
+            <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px">
+              <sc-for list="{{banks}}" as="b" hint-placeholder-count="4">
+                <div class="bank" style="display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;background:#FFFFFF;border:1px solid #E4DFD6">
+                  <span style="font-size:16px;font-weight:600">{{b.n}}</span>
+                  <span style="font-size:12px;line-height:1.6;color:#4A463F">{{b.p}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="display:flex;flex-direction:column;gap:16px;padding:28px;border-radius:24px;background:#FFFFFF;box-shadow:0 8px 24px -18px rgba(60,44,28,.35)">
+          <div style="display:flex;flex-direction:row;align-items:center;gap:12px">
+            <span aria-hidden="true" style="width:44px;height:44px;border-radius:50%;background:#FBEDE4;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8431A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"></path></svg></span>
+            <div style="display:flex;flex-direction:column;gap:2px"><p style="margin:0;font-size:20px;font-weight:700">این فایل را نتوانستیم بخوانیم</p><p style="margin:0;font-size:14px;color:#4A463F">گزارش-حساب.pdf</p></div>
+          </div>
+          <p style="margin:0;font-size:16px;line-height:1.8;color:#3B3833">این فایل PDF است و پول‌نما فقط اکسل یا CSV را می‌خواند. در اینترنت‌بانک «خروجی Excel» را بگیر و همان را اینجا بیاور. چیزی ثبت نشده.</p>
+          <div style="display:flex;flex-direction:row;gap:10px"><button type="button" onClick="{{goPick}}" style="height:44px;padding:0 18px;border:0;border-radius:12px;background:#141414;color:#FFFFFF;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">انتخاب فایل دیگر</button></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isReview}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:18px 20px;border-radius:20px;background:#FFFFFF;box-shadow:0 8px 24px -18px rgba(60,44,28,.35)">
+            <div aria-hidden="true" style="width:44px;height:44px;border-radius:12px;background:#F1EEE8;color:#3B3833;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h8M12 11v8"></path></svg></div>
+            <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:2px">
+              <p style="margin:0;font-size:16px;font-weight:600">صورت‌حساب-ملت-آذر.xlsx</p>
+              <p style="margin:0;font-size:14px;color:#4A463F">۱۲ ردیف خوانده شد · <b style="color:#141414">۹ جدید</b> · ۲ تکراری · ۱ بی‌دسته</p>
+            </div>
+            <button type="button" onClick="{{goPick}}" style="height:40px;padding:0 14px;border-radius:10px;border:1px solid #CFC8BC;background:#FFFFFF;color:#3B3833;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">فایل دیگر</button>
+          </div>
+
+          <div style="background:#FFFFFF;border-radius:20px;padding:8px 8px 4px;overflow-x:auto;box-shadow:0 8px 24px -18px rgba(60,44,28,.35)">
+            <table style="width:100%;min-width:640px;border-collapse:collapse;font-size:14px">
+              <thead>
+                <tr style="color:#4A463F;font-size:12px">
+                  <th scope="col" style="width:52px;padding:12px;text-align:center"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ثبت شود</span></th>
+                  <th scope="col" style="padding:12px 8px;text-align:right">شرح بانک</th>
+                  <th scope="col" style="padding:12px 8px;text-align:right;width:180px">دسته</th>
+                  <th scope="col" style="padding:12px 8px;text-align:right;width:64px">تاریخ</th>
+                  <th scope="col" style="padding:12px 16px;text-align:right;width:140px">مبلغ (تومان)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+                  <tr style="{{r.trStyle}}">
+                    <td style="padding:10px 12px;text-align:center">
+                      <button type="button" role="checkbox" aria-checked="{{r.on}}" aria-label="{{r.aria}}" onClick="{{r.toggle}}" style="{{r.boxStyle}}">
+                        <sc-if value="{{r.checked}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                      </button>
+                    </td>
+                    <td style="padding:10px 8px">
+                      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">
+                        <span style="{{r.descStyle}}">{{r.desc}}</span>
+                        <sc-if value="{{r.flag}}" hint-placeholder-val="{{ false }}"><span style="{{r.flagStyle}}">{{r.flag}}</span></sc-if>
+                      </div>
+                    </td>
+                    <td style="padding:10px 8px"><button type="button" style="{{r.catStyle}}">{{r.cat}}</button></td>
+                    <td style="padding:10px 8px;color:#4A463F;white-space:nowrap">{{r.date}}</td>
+                    <td class="tn" dir="ltr" style="{{r.amtStyle}}"><span>{{r.h}}</span><span class="z">{{r.t}}</span></td>
+                  </tr>
+                </sc-for>
+                <tr><td></td><td colspan="4" style="padding:12px 8px;font-size:14px;color:#4A463F">… و ۵ ردیف دیگر، همه جدید و دسته‌دار</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p style="margin:0;font-size:14px;line-height:1.8;color:#4A463F"><b style="color:#141414">تکراری</b> یعنی همین مبلغ را در دو روز گذشته دستی ثبت کرده‌ای؛ برای همین انتخابش نکرده‌ایم. ردیف <b style="color:#141414">بی‌دسته</b> تا دسته‌اش را انتخاب نکنی ثبت نمی‌شود.</p>
+
+          <div style="display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px">
+            <a href="Transactions.dc.html" style="display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:12px;background:#141414;color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:700">{{cta}}</a>
+            <a href="Transactions.dc.html" style="display:inline-flex;align-items:center;height:48px;padding:0 18px;border-radius:12px;border:1px solid #CFC8BC;color:#3B3833;text-decoration:none;font-size:16px;font-weight:600">انصراف</a>
+            <p style="margin:0 auto 0 0;font-size:14px;color:#4A463F">{{ctaNote}}</p>
+          </div>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"enum","options":["pick","error","review"],"default":"review"},"demo":{"editor":null},"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { stage: null, checked: { 0: false, 1: false, 2: true, 3: true, 4: false, 5: true, 6: true } }; }
+  renderVals() {
+    const FA = (n) => Math.abs(Math.round(n)).toLocaleString('fa-IR');
+    const DIG = (n, plus) => { const m = FA(n).match(/^(.*?)((?:٬۰۰۰)*)$/); return { h: (n < 0 ? '−' : (plus && n > 0 ? '+' : '')) + m[1], t: m[2] }; };
+    const SPOKEN = (n) => {
+      let r = Math.abs(Math.round(n)); const parts = [];
+      for (const [v, w] of [[1e9, 'میلیارد'], [1e6, 'میلیون'], [1e3, 'هزار']]) { const q = Math.floor(r / v); if (q) { parts.push(q === 1 && v === 1e3 ? 'هزار' : FA(q) + ' ' + w); r -= q * v; } }
+      if (r || !parts.length) parts.push(FA(r));
+      return { a: parts[0], b: parts.slice(1).map((p) => 'و ' + p).join(' ') };
+    };
+    const SAY = (n) => { const s = SPOKEN(n); return s.a + (s.b ? ' ' + s.b : ''); };
+    const IC = {
+      cafe: 'M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v3M10 2v3M14 2v3',
+      grocery: 'M2 3h2.5l2.6 11.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L21.5 8H5.6M9 21h.01M18 21h.01',
+      transport: 'M6 3h12a2 2 0 0 1 2 2v11H4V5a2 2 0 0 1 2-2zM4 11h16M7 16v3M17 16v3',
+      shopping: 'M6 7h12l1 14H5zM9 7a3 3 0 0 1 6 0',
+      bills: 'M13 2 4 14h8l-1 8 9-12h-8z',
+      home: 'M3 10.5 12 3l9 7.5M5 9v12h14V9M10 21v-6h4v6',
+      health: 'M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11zM8 12h2l1-2 2 4 1-2h2',
+      fun: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6zM13 5v2M13 11v2M13 17v2',
+      edu: 'M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z',
+      other: 'M5 12h.01M12 12h.01M19 12h.01',
+      income: 'M12 4v12M6 10l6 6 6-6M5 20h14',
+      salary: 'M3 7h18v12H3zM3 11h18M7 15h3',
+      project: 'M4 20h16M6 16l9-9 3 3-9 9H6zM13 9l3 3',
+      gift: 'M3 9h18v4H3zM5 13v8h14v-8M12 9v12'
+    };
+    // Card colour = status only. Fixed vs variable is a small label, not a colour.
+    const PACE = 0.6; // 18 of 30 days gone
+    const SKIN = {
+      ok: { label: 'روی مسیر', bg: 'linear-gradient(135deg,#FFFFFF 0%,#FAF8F4 100%)', fg: '#141414', spent: 'linear-gradient(135deg,#F0EBE2 0%,#E6DFD3 100%)', chip: 'rgba(20,20,20,.07)', border: 'rgba(0,0,0,.07)', dot: '#8A847A' },
+      care: { label: 'مراقب باش', bg: 'linear-gradient(135deg,#FFF6EC 0%,#FDEBDA 100%)', fg: '#141414', spent: 'linear-gradient(135deg,#F8D3B4 0%,#F1C29C 100%)', chip: 'rgba(168,67,26,.12)', border: 'rgba(168,67,26,.22)', dot: '#C9561D' },
+      over: { label: 'بالای سقف', bg: 'linear-gradient(135deg,#C9561D 0%,#A9410F 100%)', fg: '#FFFFFF', spent: null, chip: 'rgba(255,255,255,.18)', border: 'rgba(0,0,0,.08)', dot: '#FFFFFF' },
+      done: { label: 'پرداخت شد', bg: 'linear-gradient(135deg,#EAF2EC 0%,#DAE8DD 100%)', fg: '#1F4A2B', spent: null, chip: 'rgba(31,74,43,.10)', border: 'rgba(31,74,43,.18)', dot: '#2F7A4A' },
+      none: { label: 'بدون سقف', bg: 'transparent', fg: '#3B3833', spent: null, chip: 'rgba(20,20,20,.07)', border: '#BDB6AA', dot: '#8A847A' }
+    };
+    const STATUS = (x) => x.nocap ? 'none' : x.paid ? 'done' : x.used > 1 ? 'over' : (x.used >= 0.9 || (!x.fixed && x.used - PACE > 0.15)) ? 'care' : 'ok';
+
+    const d = this.props.demo || {};
+    const stage = d.stage ?? this.state.stage ?? this.props.stage ?? 'review';
+    const ck = d.checked ?? this.state.checked;
+    const data = [
+      ['خرید کارتی · فروشگاه رفاه', 'خوراک و سوپرمارکت', '۱۷ آذر', -870000, 'dup'],
+      ['برداشت · اسنپ', 'حمل‌ونقل', '۱۸ آذر', -185000, 'dup'],
+      ['خرید اینترنتی · دیجی‌کالا', 'خرید و پوشاک', '۱۶ آذر', -640000, null],
+      ['پرداخت قبض · همراه اول', 'قبوض و اینترنت', '۱۶ آذر', -210000, null],
+      ['انتقال کارت به کارت · م. رضایی', null, '۱۵ آذر', -1500000, 'nocat'],
+      ['واریز · شرکت نگاره', 'درآمد', '۱۵ آذر', 13000000, null],
+      ['خرید کارتی · داروخانه شفا', 'سلامت', '۱۰ آذر', -285000, null]
+    ];
+    let n = 5;
+    const rows = data.map((x, i) => {
+      const on = !!ck[i]; if (on) n++;
+      const a = DIG(x[3], true); const faded = !!x[4] && !on;
+      const flag = x[4] === 'dup' ? 'تکراری · قبلاً دستی ثبت شده' : x[4] === 'nocat' ? 'دسته را انتخاب کن' : false;
+      return {
+        desc: x[0], cat: x[1] || 'انتخاب دسته', date: x[2], h: a.h, t: a.t, flag,
+        on: on ? 'true' : 'false', checked: on, aria: 'ثبت شود: ' + x[0],
+        toggle: () => this.setState({ checked: { ...ck, [i]: !on } }),
+        trStyle: 'border-top:1px solid #F0ECE5;' + (x[4] === 'nocat' ? 'background:#FDF6F1' : faded ? 'background:#FAF9F6' : ''),
+        descStyle: 'font-size:14px;font-weight:600;color:' + (faded && x[4] === 'dup' ? '#6B665F' : '#141414'),
+        flagStyle: 'display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;' + (x[4] === 'nocat' ? 'background:#FBEDE4;color:#8A3912;font-weight:600' : 'background:#F1EEE8;color:#4A463F'),
+        boxStyle: 'width:24px;height:24px;padding:0;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;' + (on ? 'background:#141414;border:1.5px solid #141414' : 'background:#FFFFFF;border:1.5px solid #8A847A'),
+        catStyle: 'display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:10px;font-family:inherit;font-size:14px;white-space:nowrap;cursor:pointer;' + (x[1] ? 'background:#F3F1EC;color:#3B3833;border:0' : 'background:#FFFFFF;color:#8A3912;border:1.5px dashed #B84A16;font-weight:600'),
+        amtStyle: 'padding:10px 16px;text-align:right;white-space:nowrap;font-weight:600;color:' + (faded && x[4] === 'dup' ? '#6B665F' : (x[3] > 0 ? '#2F6B3F' : '#141414'))
+      };
+    });
+    const idx = { pick: 0, error: 0, review: 1 }[stage];
+    const steps = ['انتخاب فایل', 'بررسی ردیف‌ها', 'ثبت'].map((t, i) => ({
+      t, n: FA(i + 1), cur: i === idx ? 'step' : 'false',
+      style: 'display:flex;flex-direction:row;align-items:center;gap:12px;font-size:16px;' + (i === idx ? 'font-weight:700;color:#141414' : i < idx ? 'color:#3B3833' : 'color:#6B665F'),
+      dot: 'width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;' + (i <= idx ? 'background:#141414;color:#FFFFFF' : 'background:#E6E1D8;color:#4A463F')
+    }));
+    return {
+      steps, rows,
+      isPick: stage === 'pick', isError: stage === 'error', isReview: stage === 'review',
+      goReview: () => this.setState({ stage: 'review' }),
+      goPick: () => this.setState({ stage: 'pick' }),
+      banks: [{ n: 'ملت', p: 'گردش حساب ← خروجی Excel' }, { n: 'ملی', p: 'صورت‌حساب ← دریافت فایل' }, { n: 'سامان', p: 'گزارش‌ها ← اکسل' }, { n: 'پاسارگاد', p: 'گردش ← ذخیره XLSX' }],
+      cta: 'ثبت ' + FA(n) + ' تراکنش',
+      ctaNote: ck[4] ? 'اول برای «م. رضایی» دسته انتخاب کن' : 'بعد از ثبت هم تا ۱۰ ثانیه می‌توانی آن را برگردانی'
+    };
+  }
+}
+</script>
+</body>
+</html>

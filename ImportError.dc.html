@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>وارد کردن صورت‌حساب · فایل نامعتبر</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="min-height:800px;background:#F3F1EC">
+  <dc-import name="Import" demo="{{demo}}" hint-size="100%,800px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return { demo: {"stage":"error"} }; }
+}
+</script>
+</body>
+</html>

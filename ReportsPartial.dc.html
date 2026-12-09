@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>گزارش‌ها · خطا در بخشی از صفحه</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="min-height:1500px;background:#F3F1EC">
+  <dc-import name="Reports" demo="{{demo}}" hint-size="100%,1500px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return { demo: {"view":"partial"} }; }
+}
+</script>
+</body>
+</html>

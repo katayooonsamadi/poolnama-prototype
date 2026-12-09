@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اولین استفاده</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Vazirmatn';src:url(./_blob/53d0e68f5bc0de675dbf77ef67ad4135) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url(./_blob/b973a8a2dedde4129dd2155921690279) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url(./_blob/a8b5ea1d3ee6c95cc534a9c38dc695a4) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url(./_blob/617090c9e8aa737fcf257ca069e1fe2f) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url(./_blob/c2a78c27452df3fde7d855d5c60b222e) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Estedad';src:url(./_blob/6442a2d0942aa239a5da9d2601cd4830) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Estedad';src:url(./_blob/2c04e5c2e81c4602367566b190a7c099) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Estedad';src:url(./_blob/dc7c069d3101a97b1247c19a593c3937) format('woff2');font-weight:900;font-display:swap}
+body{margin:0;font-family:'Vazirmatn',system-ui,sans-serif}
+h1,.hd{font-family:'Estedad','Vazirmatn',system-ui,sans-serif !important;letter-spacing:0}
+h1{font-weight:800 !important}
+a{color:#141414}a:hover{color:#000}
+.tn{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.z{opacity:.6;font-weight:400}
+.row:hover{background:#F7F5F0}
+.lift:hover{transform:translateY(-2px)}
+input::placeholder{color:#8A847A}
+input:focus,select:focus{outline:none}
+.fld:focus-within{border-color:#141414 !important;box-shadow:0 0 0 3px rgba(20,20,20,.08)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #141414;outline-offset:2px}
+a{color:#141414}a:hover{color:#000}
+.tn{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.dim{opacity:.6;font-weight:400}
+input:focus{outline:none}
+.fld:focus-within{border-color:#141414;box-shadow:0 0 0 3px rgba(20,20,20,.08)}
+</style>
+</helmet>
+
+
+<div dir="rtl" style="min-height:820px;box-sizing:border-box;padding:56px 24px;background:#F3F1EC;color:#141414;font-family:'Vazirmatn',system-ui,sans-serif;display:flex;align-items:center;justify-content:center">
+  <div style="width:100%;max-width:1040px;display:flex;flex-direction:row;flex-wrap:wrap;border-radius:28px;overflow:hidden;background:#FFFFFF;box-shadow:0 40px 80px -40px rgba(60,44,28,.35)">
+
+    <div style="flex:1 1 460px;min-width:0;box-sizing:border-box;padding:44px 52px;display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px">
+        <div style="display:flex;flex-direction:row;align-items:center;gap:10px">
+          <div aria-hidden="true" style="width:36px;height:36px;border-radius:11px;background:#141414;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;overflow:hidden;padding:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="100%" height="100%" style="display:block"><rect x="7" y="6" width="15" height="10" rx="2.4" fill="#F3F1EC" fill-opacity="0.42"/><rect x="10.5" y="8.5" width="15" height="10" rx="2.4" fill="#C9561D"/><rect x="5.5" y="16" width="21" height="10.5" rx="3.2" fill="#F3F1EC"/></svg></div>
+          <p style="margin:0;font-size:19px;font-weight:700">پول‌نما</p>
+        </div>
+        <div style="display:flex;flex-direction:row;align-items:center;gap:8px">
+          <p style="margin:0;font-size:12px;color:#6B665F">{{stepLabel}}</p>
+          <sc-for list="{{dots}}" as="d" hint-placeholder-count="3"><span aria-hidden="true" style="{{d.style}}"></span></sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <h1 style="margin:0;font-size:34px;font-weight:800;line-height:1.45">ببین پولت کجا می‌رود؛<br>بدون حسابداری.</h1>
+          <p style="margin:0;font-size:16px;line-height:1.8;color:#4A463F">پول‌نما فقط سه کار می‌کند: ثبت سریع خرج و درآمد، بودجه‌ی ماهانه، و گزارشی که با یک نگاه می‌فهمی.</p>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{points}}" as="p" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:row;align-items:center;gap:10px;font-size:15px">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F6B3F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                <span>{{p}}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:#F3F1EC;font-size:14px;line-height:1.7">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B3833" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"></path></svg>
+            <span>به حساب بانکی وصل نمی‌شویم و رمز کارت نمی‌خواهیم. اطلاعاتت فقط مال خودت است.</span>
+          </div>
+          <div style="display:flex;flex-direction:row;align-items:center;gap:12px">
+            <button type="button" onClick="{{next}}" style="height:48px;padding:0 24px;border:0;border-radius:12px;background:#141414;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer">شروع کنیم</button>
+            <p style="margin:0;font-size:12px;color:#6B665F">۳ قدم · کمتر از یک دقیقه</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <h1 style="margin:0;font-size:26px;font-weight:800;line-height:1.5">درآمد ماهانه‌ات حدوداً چقدر است؟</h1>
+          <p style="margin:0;font-size:15px;line-height:1.8;color:#4A463F">فقط برای پیشنهاد بودجه و «سقف خرج روزانه». لازم نیست دقیق باشد.</p>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label for="ob-inc" style="font-size:14px;font-weight:600">میانگین درآمد ماهانه</label>
+            <div class="fld" style="display:flex;flex-direction:row;align-items:center;gap:12px;height:60px;box-sizing:border-box;padding:0 16px;border-radius:14px;border:1.5px solid #DDD8CF;background:#FBFAF7">
+              <input id="ob-inc" class="tn" dir="ltr" inputmode="numeric" value="{{incText}}" onChange="{{onInc}}" style="flex:1;min-width:0;border:0;background:transparent;text-align:right;font-family:inherit;font-size:26px;font-weight:700;color:#141414;padding:0">
+              <span style="font-size:14px;color:#6B665F">تومان</span>
+            </div>
+            <p style="margin:0;font-size:13px;font-weight:600;color:#3B3833;min-height:20px">{{incWords}}</p>
+          </div>
+          <p style="margin:0;font-size:14px;font-weight:600">درآمدت ثابت است یا متغیر؟</p>
+          <div role="radiogroup" aria-label="نوع درآمد" style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{incomeOpts}}" as="o" hint-placeholder-count="2">
+              <button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.style}}">
+                <span aria-hidden="true" style="{{o.dot}}"></span>
+                <span style="display:flex;flex-direction:column;gap:2px;text-align:right">
+                  <span style="font-size:15px;font-weight:700">{{o.title}}</span>
+                  <span style="font-size:13px;line-height:1.7;color:#4A463F">{{o.desc}}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:row;align-items:center;gap:10px">
+            <button type="button" onClick="{{next}}" style="height:48px;padding:0 24px;border:0;border-radius:12px;background:#141414;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer">ادامه</button>
+            <button type="button" onClick="{{next}}" style="height:48px;padding:0 16px;border:0;border-radius:12px;background:transparent;color:#4A463F;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">رد شدن</button>
+            <button type="button" onClick="{{back}}" style="height:48px;padding:0 12px;margin-right:auto;border:0;background:transparent;color:#6B665F;font-family:inherit;font-size:14px;cursor:pointer">قبلی</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <h1 style="margin:0;font-size:26px;font-weight:800;line-height:1.5">بودجه را چطور شروع کنیم؟</h1>
+          <p style="margin:0;font-size:15px;line-height:1.8;color:#4A463F">بیشتر آدم‌ها با بودجه‌ی پیچیده شروع می‌کنند و هفته‌ی دوم رها می‌کنند. ساده شروع کن.</p>
+          <div role="radiogroup" aria-label="شروع بودجه" style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{budgetOpts}}" as="o" hint-placeholder-count="3">
+              <button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.style}}">
+                <span aria-hidden="true" style="{{o.dot}}"></span>
+                <span style="display:flex;flex-direction:column;gap:2px;text-align:right;flex:1">
+                  <span style="font-size:15px;font-weight:700">{{o.title}} <sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#141414;color:#FFFFFF;margin-right:6px">پیشنهادی</span></sc-if></span>
+                  <span style="font-size:13px;line-height:1.7;color:#4A463F">{{o.desc}}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:row;align-items:center;gap:10px">
+            <a href="Main.dc.html" style="display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:12px;background:#141414;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:700">ورود به داشبورد</a>
+            <p style="margin:0;font-size:12px;color:#6B665F">بعداً می‌توانی از صفحه‌ی «بودجه» عوضش کنی</p>
+            <button type="button" onClick="{{back}}" style="height:48px;padding:0 12px;margin-right:auto;border:0;background:transparent;color:#6B665F;font-family:inherit;font-size:14px;cursor:pointer">قبلی</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <aside style="flex:1 1 380px;min-width:0;box-sizing:border-box;padding:44px 44px;background:#E9E3D8;display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <p style="margin:0;font-size:14px;font-weight:600;color:#4A463F">آذر ۱۴۰۵ در یک نگاه</p>
+          <p style="margin:0;font-size:48px;font-weight:800;line-height:1.1">۲۱٬۴۸۰<span class="dim">٬۰۰۰</span> <span style="font-size:15px;font-weight:500;color:#4A463F">تومان خرج</span></p>
+          <div style="position:relative;height:208px">
+            <div style="position:absolute;right:0;left:0;top:0;height:120px;border-radius:18px;padding:16px 18px;box-sizing:border-box;background:linear-gradient(135deg,#C9561D,#A9410F);color:#FFFFFF;box-shadow:0 -6px 16px -6px rgba(40,28,16,.28)">
+              <p class="tn" style="margin:0;display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>رستوران و کافه</span><span>−۱۸۰<span style="opacity:.5">٬۰۰۰</span></span></p>
+            </div>
+            <div style="position:absolute;right:0;left:0;top:52px;height:120px;border-radius:18px;padding:16px 18px;box-sizing:border-box;background:linear-gradient(135deg,#FFFFFF,#EFECE7);overflow:hidden;box-shadow:0 -6px 16px -6px rgba(40,28,16,.28)">
+              <div aria-hidden="true" style="position:absolute;top:0;bottom:0;right:0;width:73%;background:rgba(20,20,20,.06);border-left:1.5px solid rgba(20,20,20,.3)"></div>
+              <p class="tn" style="position:relative;margin:0;display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>خوراک و سوپرمارکت</span><span>۱٬۶۵۰<span class="dim">٬۰۰۰</span></span></p>
+            </div>
+            <div style="position:absolute;right:0;left:0;top:104px;height:104px;border-radius:18px;padding:16px 18px;box-sizing:border-box;background:linear-gradient(135deg,#EAF2EC,#DAE8DD);color:#1F4A2B;border:1px solid rgba(31,74,43,.18);box-shadow:0 -6px 16px -6px rgba(40,28,16,.28)">
+              <p style="margin:0;display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>مسکن</span><span>✓ پرداخت شد</span></p>
+            </div>
+          </div>
+          <p style="margin:0;font-size:15px;font-weight:600;line-height:1.7">«۴۲٪ خرجت برای مسکن است.» همین‌قدر ساده.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div aria-hidden="true" style="display:flex;flex-direction:row;flex-wrap:wrap;gap:8px">
+            <span style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;background:#FFFFFF;border:2px solid #141414;font-size:14px;font-weight:700"><span style="width:16px;height:10px;border-radius:50%;background:#F4C25B;border:2px solid #141414"></span>پولی که رسید</span>
+            <span style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;background:#FFFFFF;border:2px solid #141414;font-size:14px;font-weight:700"><span style="width:12px;height:12px;border-radius:3px;background:#E6E3DE;border:2px solid #141414"></span>سقف خرج همان هفته</span>
+          </div>
+          <svg role="img" aria-label="درآمد متغیر: هر هفته پول متفاوتی می‌رسد و سقف خرج همان هفته هم به همان اندازه بالا و پایین می‌رود." width="100%" viewBox="0 56 352 170" style="display:block;overflow:visible">
+              <rect x="2" y="210" width="348" height="10" rx="5" fill="#D8CFC0" stroke="#141414" stroke-width="2.5"></rect>
+              <ellipse cx="308" cy="200" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="308" cy="196" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="220" cy="200" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="220" cy="196" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="220" cy="188" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="220" cy="184" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="220" cy="176" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="220" cy="172" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="220" cy="164" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="220" cy="160" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="132" cy="200" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="132" cy="196" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="132" cy="188" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="132" cy="184" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="44" cy="200" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="44" cy="196" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="44" cy="188" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="44" cy="184" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="44" cy="176" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="44" cy="172" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="44" cy="164" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="44" cy="160" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="44" cy="152" rx="22" ry="7" fill="#C98A2E" stroke="#141414" stroke-width="2.5"></ellipse><ellipse cx="44" cy="148" rx="22" ry="7" fill="#F4C25B" stroke="#141414" stroke-width="2.5"></ellipse><rect x="288" y="160" width="40" height="10" rx="6" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"></rect><rect x="288" y="160" width="40" height="10" rx="6" fill="#141414" opacity=".08"></rect><rect x="200" y="94" width="40" height="40" rx="6" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"></rect><rect x="200" y="94" width="40" height="40" rx="6" fill="#141414" opacity=".08"></rect><rect x="112" y="138" width="40" height="20" rx="6" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"></rect><rect x="112" y="138" width="40" height="20" rx="6" fill="#141414" opacity=".08"></rect><rect x="24" y="72" width="40" height="50" rx="6" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"></rect><rect x="24" y="72" width="40" height="50" rx="6" fill="#141414" opacity=".08"></rect>
+            </svg>
+          <div aria-hidden="true" style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));margin-top:-8px;font-size:14px;font-weight:600;color:#4A463F;text-align:center"><span>هفته‌ی ۱</span><span>هفته‌ی ۲</span><span>هفته‌ی ۳</span><span>هفته‌ی ۴</span></div>
+          <p style="margin:0;font-size:16px;font-weight:600;line-height:1.7">درآمد متغیر؟ سقف خرجت هم با پولی که واقعاً رسیده بالا و پایین می‌رود.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div role="img" aria-label="بعد از ورود: یک چک‌لیست سه قدمی، کلید N برای ثبت سریع از هر صفحه، و اولین گزارش بعد از ۷ روز." style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:12px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+              <svg aria-hidden="true" width="100%" viewBox="-2 -2 108 108" style="display:block;max-width:104px;overflow:visible"><rect x="4" y="4" width="100" height="100" rx="20" fill="#141414"></rect><rect x="0" y="0" width="100" height="100" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"></rect><rect x="22" y="22" width="14" height="14" rx="4" fill="#2F7A4A" stroke="#141414" stroke-width="2.2"></rect><rect x="44" y="26" width="34" height="6" rx="3" fill="#D8CFC0"></rect><rect x="22" y="42" width="14" height="14" rx="4" fill="#FFFFFF" stroke="#141414" stroke-width="2.2"></rect><rect x="44" y="46" width="28" height="6" rx="3" fill="#D8CFC0"></rect><rect x="22" y="62" width="14" height="14" rx="4" fill="#FFFFFF" stroke="#141414" stroke-width="2.2"></rect><rect x="44" y="66" width="22" height="6" rx="3" fill="#D8CFC0"></rect><path d="M25 29l3.5 3.5 6-7" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-size:14px;font-weight:700;line-height:1.5">چک‌لیست ۳ قدمی</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+              <svg aria-hidden="true" width="100%" viewBox="-2 -2 108 108" style="display:block;max-width:104px;overflow:visible"><rect x="4" y="4" width="100" height="100" rx="20" fill="#141414"></rect><rect x="0" y="0" width="100" height="100" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"></rect><rect x="26" y="30" width="48" height="44" rx="10" fill="#C9C1B3" stroke="#141414" stroke-width="2.5"></rect><rect x="26" y="24" width="48" height="42" rx="10" fill="#FBFAF7" stroke="#141414" stroke-width="2.5"></rect><text x="50" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#141414" font-family="Vazirmatn">N</text></svg>
+              <span style="font-size:14px;font-weight:700;line-height:1.5">ثبت سریع با N</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+              <svg aria-hidden="true" width="100%" viewBox="-2 -2 108 108" style="display:block;max-width:104px;overflow:visible"><rect x="4" y="4" width="100" height="100" rx="20" fill="#141414"></rect><rect x="0" y="0" width="100" height="100" rx="20" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"></rect><rect x="18" y="60" width="7" height="18" rx="2.5" fill="#141414"></rect><rect x="28" y="48" width="7" height="30" rx="2.5" fill="#141414"></rect><rect x="38" y="54" width="7" height="24" rx="2.5" fill="#141414"></rect><rect x="48" y="38" width="7" height="40" rx="2.5" fill="#141414"></rect><rect x="58" y="44" width="7" height="34" rx="2.5" fill="#141414"></rect><rect x="68" y="26" width="7" height="52" rx="2.5" fill="#141414"></rect><rect x="78" y="32" width="7" height="46" rx="2.5" fill="#C9561D"></rect><line x1="14" y1="80" x2="88" y2="80" stroke="#141414" stroke-width="2.5" stroke-linecap="round"></line></svg>
+              <span style="font-size:14px;font-weight:700;line-height:1.5">گزارش بعد از ۷ روز</span>
+            </div>
+          </div>
+          <p style="margin:0;font-size:16px;font-weight:600;line-height:1.7">بعد از ورود، فقط همین سه چیز.</p>
+        </div>
+      </sc-if>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"demo":{"editor":null},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 1, inc: '۳۵٬۰۰۰٬۰۰۰', kind: 'var', start: 'track' }; }
+  renderVals() {
+    const s = { ...this.state, ...(this.props.demo || {}) };
+    const ones = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
+    const teens = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];
+    const tens = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+    const hunds = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+    const three = (n) => { const p = []; const h = Math.floor(n / 100), r = n % 100; if (h) p.push(hunds[h]); if (r >= 10 && r < 20) p.push(teens[r - 10]); else { const t = Math.floor(r / 10), o = r % 10; if (t) p.push(tens[t]); if (o) p.push(ones[o]); } return p.join(' و '); };
+    const words = (n) => { const u = ['', 'هزار', 'میلیون', 'میلیارد']; const parts = []; let i = 0; while (n > 0 && i < u.length) { const c = n % 1000; if (c) parts.unshift(three(c) + (u[i] ? ' ' + u[i] : '')); n = Math.floor(n / 1000); i++; } return parts.join(' و ') + ' تومان'; };
+    const norm = s.inc.replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٬,\s]/g, '');
+    const ok = /^[0-9]+$/.test(norm);
+    const n = ok ? Math.min(parseInt(norm, 10), 999999999999) : 0;
+    const radio = (on) => ({
+      style: 'display:flex;flex-direction:row;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:14px;font-family:inherit;color:#141414;cursor:pointer;text-align:right;' + (on ? 'background:#F3F1EC;border:2px solid #141414' : 'background:#FFFFFF;border:1px solid #DDD8CF;margin:1px'),
+      dot: 'flex-shrink:0;margin-top:3px;width:18px;height:18px;border-radius:50%;box-sizing:border-box;' + (on ? 'border:6px solid #141414' : 'border:2px solid #B9B2A6')
+    });
+    return {
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3,
+      stepLabel: 'قدم ' + s.step.toLocaleString('fa-IR') + ' از ۳',
+      dots: [1, 2, 3].map((k) => ({ style: 'display:inline-block;height:8px;border-radius:999px;width:' + (k === s.step ? 28 : 8) + 'px;background:' + (k <= s.step ? '#141414' : '#CFC8BC') })),
+      next: () => this.setState({ step: Math.min(3, s.step + 1) }),
+      back: () => this.setState({ step: Math.max(1, s.step - 1) }),
+      points: ['ثبت هر خرج در کمتر از ۵ ثانیه، با کیبورد', 'بودجه اختیاری است؛ هر وقت آماده بودی', 'گزارش به زبان ساده، نه جدول حسابداری'],
+      incText: (ok && n > 0) ? n.toLocaleString('fa-IR') : s.inc,
+      onInc: (e) => this.setState({ inc: e.target.value }),
+      incWords: ok ? (n > 0 ? words(n) : '') : 'فقط عدد',
+      incomeOpts: [['fix', 'ثابت', 'حقوق ماهانه؛ هر ماه حدوداً یک مبلغ.'], ['var', 'متغیر', 'پروژه‌ای یا فریلنس. سقف روزانه را از پولی که واقعاً رسیده حساب می‌کنیم، نه از پیش‌بینی.']].map(([id, title, desc]) => ({ title, desc, on: s.kind === id ? 'true' : 'false', pick: () => this.setState({ kind: id }), ...radio(s.kind === id) })),
+      budgetOpts: [['track', 'اول فقط ثبت می‌کنم', 'بعد از ۲ هفته، از روی خرج واقعی‌ات بودجه پیشنهاد می‌دهیم.', true], ['total', 'یک سقف کلی برای ماه', 'فقط یک عدد؛ مثلاً ۲۵ میلیون تومان برای کل آذر.', false], ['cats', 'بودجه برای هر دسته', 'برای کسی که دقیقاً می‌داند هر بخش چقدر است.', false]].map(([id, title, desc, rec]) => ({ title, desc, rec, on: s.start === id ? 'true' : 'false', pick: () => this.setState({ start: id }), ...radio(s.start === id) })),
+      why: ['در پژوهش، درآمد نامنظم یکی از دلایل اصلی رها کردن بودجه‌بندی بود.', 'با دانستن نوع درآمد، سقف خرج را با واقعیت ماهت هماهنگ می‌کنیم، نه با یک عدد ثابت.', 'هر وقت خواستی، این عدد را از «تنظیمات» عوض کن.'],
+      after: [{ n: '۱', t: 'داشبورد با یک چک‌لیست ۳ قدمی' }, { n: '۲', t: 'دکمه‌ی «ثبت سریع» و کلید N در همه‌ی صفحه‌ها' }, { n: '۳', t: 'اولین گزارش، بعد از ۷ روز ثبت' }]
+    };
+  }
+}
+</script>
+</body>
+</html>
