@@ -32,7 +32,7 @@ input:focus,select:focus{outline:none}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #141414;outline-offset:2px}
 .pb:hover{background:rgba(255,255,255,.16)}
 .ch:hover{color:#FFFFFF}
-.mapbtn:hover span{background:#141414 !important}
+.mapbtn.ob:hover{background:#8F3814 !important}
 .mapbtn:focus-visible{outline:2px solid #C9561D;outline-offset:-2px}
 .kb{display:inline-block;min-width:20px;padding:0 6px;border-radius:6px;background:rgba(255,255,255,.12);color:#F3F1EC;font-size:11px;line-height:18px;text-align:center;font-weight:700}
 .ia:hover{background:rgba(255,255,255,.08) !important}
@@ -41,7 +41,7 @@ button:disabled{opacity:.35;cursor:default !important}
 .fl:focus-visible,.ia:focus-visible,button[role=tab]:focus-visible{outline:2px solid #C9561D;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 .fl:hover{background:rgba(255,255,255,.1) !important}
-.fl[aria-pressed=true]:hover{background:#F3F1EC !important}
+.fl[aria-pressed=true]:hover{background:rgba(255,255,255,.14) !important}
 input[type=range]{accent-color:#F3F1EC}
 </style>
 </helmet>
@@ -83,11 +83,13 @@ input[type=range]{accent-color:#F3F1EC}
   <div role="list" style="display:flex;flex-direction:column;gap:6px">
     <sc-for list="{{flows}}" as="f" hint-placeholder-count="7">
       <button type="button" class="fl" role="listitem" aria-pressed="{{f.on}}" onClick="{{f.go}}" style="{{f.style}}">
+        <span aria-hidden="true" style="{{f.fill}}"></span>
         <span class="hd tn" style="{{f.noStyle}}">{{f.no}}</span>
-        <span style="display:flex;flex-direction:column;align-items:flex-start;min-width:0">
+        <span style="position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1">
           <span style="font-size:14px;line-height:22px;font-weight:700">{{f.title}}</span>
           <span style="{{f.subStyle}}">{{f.sub}}</span>
         </span>
+        <span class="tn" style="{{f.pctStyle}}">{{f.pct}}<span class="pp-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{f.sr}}</span></span>
       </button>
     </sc-for>
   </div>
@@ -98,10 +100,9 @@ input[type=range]{accent-color:#F3F1EC}
         <p style="margin:0;font-size:14px;line-height:22px;font-weight:600;color:#F3F1EC">{{fGoal}}</p>
         <p style="margin:0;font-size:12px;line-height:18px;color:#9CC7A8">معیار موفقیت: {{fMetric}}</p>
       </div>
-      <div style="position:relative;border-radius:12px;overflow:hidden;background:#F3F1EC;box-shadow:0 0 0 1px rgba(255,255,255,.1)">
-        <iframe src="{{thumbSrc}}" title="یوزر فلوی این جریان" tabindex="-1" aria-hidden="true" style="display:block;width:100%;height:92px;border:0;pointer-events:none;background:#F3F1EC"></iframe>
-        <button type="button" class="mapbtn" onClick="{{openMap}}" aria-label="بزرگ کردن یوزر فلوی این جریان" style="position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:zoom-in"></button>
-      </div>
+      <button type="button" class="mapbtn ob" onClick="{{openMap}}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;border:0;border-radius:14px;background:#A8431A;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="6" rx="1.5"></rect><rect x="14" y="15" width="7" height="6" rx="1.5"></rect><path d="M10 6h4a3 3 0 0 1 3 3v6"></path></svg>مشاهده‌ی جریان کاربری
+      </button>
       <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#F3F1EC;color:#141414;font-size:13px;line-height:20px;font-weight:700;align-self:flex-start">
         <span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#141414"></span>{{fEntry}}
       </div>
@@ -123,10 +124,9 @@ input[type=range]{accent-color:#F3F1EC}
     </div>
   </sc-if>
   <sc-if value="{{inTour}}" hint-placeholder-val="{{ true }}">
-    <div style="position:relative;margin-top:4px;border-radius:12px;overflow:hidden;background:#F3F1EC;box-shadow:0 0 0 1px rgba(255,255,255,.1)">
-      <iframe src="flows/ia.html" title="معماری اطلاعات" tabindex="-1" aria-hidden="true" style="display:block;width:100%;height:150px;border:0;pointer-events:none;background:#F3F1EC"></iframe>
-      <button type="button" class="mapbtn" onClick="{{openIA}}" aria-label="بزرگ کردن معماری اطلاعات" style="position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:zoom-in"></button>
-    </div>
+    <button type="button" class="mapbtn ob" onClick="{{openIA}}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;border:0;border-radius:14px;background:#A8431A;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1.2"></rect><rect x="3" y="16" width="6" height="5" rx="1.2"></rect><rect x="15" y="16" width="6" height="5" rx="1.2"></rect><path d="M12 8v4M6 16v-2h12v2"></path></svg>مشاهده‌ی معماری اطلاعات
+      </button>
   </sc-if>
   </div>
   </sc-if>
@@ -235,16 +235,6 @@ input[type=range]{accent-color:#F3F1EC}
     </sc-if>
   </div>
 
-  <div style="display:flex;flex-direction:column;gap:10px">
-    <div aria-hidden="true" style="position:relative;height:4px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden">
-      <div style="{{barStyle}}"></div>
-    </div>
-    <div role="group" aria-label="فصل‌ها" style="display:flex;flex-direction:row;gap:6px;flex-wrap:wrap">
-      <sc-for list="{{chapters}}" as="c" hint-placeholder-count="7">
-        <button type="button" class="ch" aria-current="{{c.current}}" onClick="{{c.go}}" style="{{c.style}}">{{c.label}}</button>
-      </sc-for>
-    </div>
-  </div>
 </main>
 <sc-if value="{{mapOpen}}" hint-placeholder-val="{{ false }}">
   <div role="dialog" aria-modal="true" aria-labelledby="map-title" style="position:absolute;inset:0;z-index:50;background:rgba(20,18,15,.8);display:flex;padding:28px">
@@ -259,7 +249,7 @@ input[type=range]{accent-color:#F3F1EC}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1720,"height":1100}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1720,"height":1030}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -420,6 +410,7 @@ class Component extends DCLogic {
     const SN = { ob: 'معرفی', main: 'کیف', qa: 'ثبت سریع', tx: 'تراکنش‌ها', imp: 'واردکردن صورت‌حساب', bud: 'بودجه', rep: 'گزارش‌ها', set: 'تنظیمات' };
     // name of step j: in a flow, its node in the sidebar path; in the tour, its screen (and chapter when it changes)
     const STEP = (j) => { const x = L[j]; if (F) return x.n === st.n ? 'ادامه‌ی «' + F.nodes[x.n][1] + '»' : F.nodes[x.n][1]; return x.c !== st.c ? this.CH[x.c].replace(/^.*· /, 'فصل ') : 'صفحه‌ی ' + SN[x.s]; };
+    const FR = (i + 1) / N;
     const CID = F ? F.nodes[st.n][2] : '';
     const SEG = (on) => 'height:30px;padding:0 10px;border:0;border-radius:8px;font-family:inherit;font-size:13px;cursor:pointer;' + (on ? 'background:#FFFFFF;color:#141414;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)' : 'background:transparent;color:#6B665F;font-weight:500');
     const TAB = (on) => 'height:32px;padding:0 12px;border:0;border-radius:9px;font-family:inherit;font-size:13px;cursor:pointer;' + (on ? 'background:#F3F1EC;color:#141414;font-weight:700' : 'background:transparent;color:#CFC8BC;font-weight:500');
@@ -462,7 +453,7 @@ class Component extends DCLogic {
       speedLabel: fa(speed) + '×',
       onSpeed: (e) => this.setState({ speed: parseFloat(e.target.value) || 1 }),
       barStyle: 'position:absolute;top:0;bottom:0;right:0;border-radius:999px;background:#F3F1EC;width:' + (frac * 100).toFixed(2) + '%;transition:width ' + (playing ? Math.round(st.d / speed) : 200) + 'ms linear',
-      rootStyle: 'position:relative;width:' + (this.state.side ? 1720 : 1360) + 'px;height:1100px;box-sizing:border-box;background:#1C1A17;color:#F3F1EC;font-family:Vazirmatn,system-ui,sans-serif;display:flex;flex-direction:row',
+      rootStyle: 'position:relative;width:' + (this.state.side ? 1720 : 1360) + 'px;height:1030px;box-sizing:border-box;background:#1C1A17;color:#F3F1EC;font-family:Vazirmatn,system-ui,sans-serif;display:flex;flex-direction:row',
       side: this.state.side, noSide: !this.state.side,
       hideSide: () => this.setState({ side: false }), showSide: () => this.setState({ side: true }),
       tabFl: this.state.tab === 'fl' ? 'true' : 'false', tabIa: this.state.tab === 'ia' ? 'true' : 'false',
@@ -515,9 +506,12 @@ class Component extends DCLogic {
       flows: [{ no: '▶', title: 'تور کامل', sub: fa(this.S.length) + ' قدم در ۸ فصل', k: -1 }].concat(this.FL.map((x, k) => ({ ...x, k }))).map((x) => {
         const on = this.state.f === x.k;
         return { no: x.no, title: x.title, sub: x.sub, on: on ? 'true' : 'false', go: () => this.pick(x.k),
-          style: 'display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;text-align:right;padding:' + (F && !on ? '6px 12px' : '10px 12px') + ';border-radius:14px;border:0;cursor:pointer;font-family:inherit;transition:background .15s;' + (on ? 'background:#F3F1EC;color:#141414' : 'background:rgba(255,255,255,.05);color:#F3F1EC'),
-          noStyle: (F && !on ? 'width:26px;height:26px;font-size:14px !important;' : 'width:32px;height:32px;') + 'flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;' + (on ? 'background:#141414;color:#F3F1EC' : 'background:rgba(255,255,255,.08);color:#F3F1EC'),
-          subStyle: (F && !on ? 'display:none;' : '') + 'font-size:12px;line-height:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;color:' + (on ? '#6B665F' : '#9E978C') };
+          style: 'position:relative;overflow:hidden;display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;text-align:right;padding:' + (F && !on ? '6px 12px' : '10px 12px') + ';border-radius:14px;border:0;cursor:pointer;font-family:inherit;transition:background .15s;color:#F3F1EC;' + (on ? 'background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px #C9561D' : 'background:rgba(255,255,255,.05)'),
+          fill: on ? 'position:absolute;top:0;bottom:0;right:0;width:' + (FR * 100).toFixed(2) + '%;background:#A8431A;transition:width .45s ease' : 'display:none',
+          pct: on ? fa(Math.round(FR * 100)) + '٪' : '', sr: on ? '، فعال، قدم ' + fa(i + 1) + ' از ' + fa(N) : '',
+          pctStyle: on ? 'position:relative;font-size:12px;font-weight:700;color:#FFFFFF' : 'display:none',
+          noStyle: (F && !on ? 'width:26px;height:26px;font-size:14px !important;' : 'width:32px;height:32px;') + 'position:relative;flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;' + (on ? 'background:#F3F1EC;color:#141414' : 'background:rgba(255,255,255,.08);color:#F3F1EC'),
+          subStyle: (F && !on ? 'display:none;' : '') + 'font-size:12px;line-height:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;color:' + (on ? '#F6E3D6' : '#9E978C') };
       }),
       nodes: F ? F.nodes.map(([type, label, cid], j) => {
         const cur = j === st.n, done = j < st.n;
@@ -540,7 +534,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="./fit.js?v=ebfdf596"></script>
-<script src="./intro.js?v=664226ef"></script>
+<script src="./fit.js?v=804d9a7b"></script>
+<script src="./intro.js?v=0e7483bf"></script>
 </body>
 </html>

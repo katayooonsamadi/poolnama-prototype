@@ -149,7 +149,7 @@
     const bar = document.createElement('div'); bar.id = 'appbar';
     bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'تست دستی');
     bar.innerHTML = '<button type="button" class="exit" data-a="exit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>خروج از تست دستی</button>' +
-      '<button type="button" data-a="auto">▶ پخش خودکار</button><button type="button" data-a="home">داشبورد</button>' +
+      '<button type="button" data-a="auto">▶ پخش خودکار</button><button type="button" data-a="restart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>مشاهده از اول</button>' +
       '<button type="button" data-a="fs" aria-pressed="false">' + fsLabel() + '</button>';
     const fr = document.createElement('iframe'); fr.id = 'app'; fr.title = 'پول‌نما · تست دستی'; fr.src = 'Onboarding.dc.html';
     const hint = document.createElement('div'); hint.id = 'apphint'; hint.setAttribute('role', 'note');
@@ -170,7 +170,7 @@
       const btn = e.target.closest('button'); const a = btn && btn.dataset.a;
       if (a === 'exit') exitManual(false);
       if (a === 'auto') exitManual(true);
-      if (a === 'home') { fr.contentWindow.location.href = 'Main.dc.html'; }
+      if (a === 'restart') { fr.contentWindow.location.href = 'Onboarding.dc.html'; say('از اول: صفحه‌ی معرفی.'); }
       if (a === 'fs') { if (document.fullscreenElement) document.exitFullscreen(); else if (fs) fs.call(de); }
     });
     // Esc on the toolbar itself goes back into the app (the toolbar never traps)

@@ -1,6 +1,6 @@
 // Fit the 1360x1100 prototype stage to the browser window: no scrolling, centered.
 (function () {
-  const H = 1100;
+  const H = 1030;
   // width follows the stage: 1720 with the flows sidebar, 1360 when it is collapsed
   const width = () => { const r = document.getElementById('pp-root'); return (r && parseFloat(r.style.width)) || 1720; };
   const css = document.createElement('style');
