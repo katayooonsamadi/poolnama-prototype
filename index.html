@@ -32,19 +32,122 @@ input:focus,select:focus{outline:none}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #141414;outline-offset:2px}
 .pb:hover{background:rgba(255,255,255,.16)}
 .ch:hover{color:#FFFFFF}
+.mapbtn:hover span{background:#141414 !important}
+.mapbtn:focus-visible{outline:2px solid #C9561D;outline-offset:-2px}
+.kb{display:inline-block;min-width:20px;padding:0 6px;border-radius:6px;background:rgba(255,255,255,.12);color:#F3F1EC;font-size:11px;line-height:18px;text-align:center;font-weight:700}
+.ia:hover{background:rgba(255,255,255,.08) !important}
+.ia[aria-current=page]:hover{background:#F3F1EC !important}
+button:disabled{opacity:.35;cursor:default !important}
+.fl:focus-visible,.ia:focus-visible,button[role=tab]:focus-visible{outline:2px solid #C9561D;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+.fl:hover{background:rgba(255,255,255,.1) !important}
+.fl[aria-pressed=true]:hover{background:#F3F1EC !important}
 input[type=range]{accent-color:#F3F1EC}
 </style>
 </helmet>
 
 
-<div dir="rtl" style="width:1360px;height:1100px;box-sizing:border-box;padding:24px 40px;background:#1C1A17;color:#F3F1EC;font-family:'Vazirmatn',system-ui,sans-serif;display:flex;flex-direction:column;gap:16px">
+<div id="pp-root" dir="rtl" style="{{rootStyle}}">
+<sc-if value="{{side}}" hint-placeholder-val="{{ true }}">
+<aside aria-label="جریان‌های کاربر" style="width:360px;flex-shrink:0;box-sizing:border-box;padding:28px 24px 24px 20px;border-left:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:14px;overflow:auto">
+  <div style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px">
+    <div role="tablist" aria-label="راهنمای پروتوتایپ" style="display:flex;flex-direction:row;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.06)">
+      <button type="button" role="tab" id="tab-fl" aria-controls="pane-fl" aria-selected="{{tabFl}}" onClick="{{showFlows}}" style="{{tabFlStyle}}">جریان‌ها</button>
+      <button type="button" role="tab" id="tab-ia" aria-controls="pane-ia" aria-selected="{{tabIa}}" onClick="{{showIA}}" style="{{tabIaStyle}}">معماری اطلاعات</button>
+    </div>
+    <button type="button" class="pb" onClick="{{hideSide}}" aria-label="بستن ستون کناری" title="بستن ستون کناری" style="width:36px;height:36px;border:0;border-radius:10px;background:rgba(255,255,255,.06);color:#F3F1EC;cursor:pointer;display:flex;align-items:center;justify-content:center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M15 4v16M10 10l-2 2 2 2"></path></svg>
+    </button>
+  </div>
+  <sc-if value="{{tabIaOn}}" hint-placeholder-val="{{ false }}">
+    <div id="pane-ia" role="tabpanel" aria-labelledby="tab-ia" style="display:flex;flex-direction:column;gap:10px">
+      <p style="margin:0;font-size:13px;line-height:20px;color:#B5AEA3">ساختار اپ. جایی که الان هستی پررنگ است؛ روی هر صفحه کلیک کن تا به آن بروی.</p>
+      <ul aria-label="صفحه‌های پول‌نما" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{ia}}" as="a" hint-placeholder-count="14">
+          <li style="{{a.liStyle}}">
+            <sc-if value="{{a.link}}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="ia" aria-current="{{a.cur}}" onClick="{{a.go}}" style="{{a.style}}"><span>{{a.label}}</span><span style="{{a.tagStyle}}">{{a.tag}}</span></button>
+            </sc-if>
+            <sc-if value="{{a.text}}" hint-placeholder-val="{{ false }}">
+              <span style="{{a.style}}"><span>{{a.label}}</span><span style="{{a.tagStyle}}">{{a.tag}}</span></span>
+            </sc-if>
+          </li>
+        </sc-for>
+      </ul>
+      <p style="margin:0;font-size:12px;line-height:19px;color:#9E978C">ثبت سریع و پنهان کردن مبلغ‌ها لایه‌اند، نه صفحه: روی هر صفحه باز می‌شوند و با Esc به همان‌جا برمی‌گردی.</p>
+    </div>
+  </sc-if>
+  <sc-if value="{{tabFlOn}}" hint-placeholder-val="{{ true }}">
+  <div id="pane-fl" role="tabpanel" aria-labelledby="tab-fl" style="display:flex;flex-direction:column;gap:14px">
+  <p style="margin:0;font-size:13px;line-height:20px;color:#B5AEA3">یکی را انتخاب کن تا فقط همان جریان، قدم‌به‌قدم پخش شود.</p>
+  <div role="list" style="display:flex;flex-direction:column;gap:6px">
+    <sc-for list="{{flows}}" as="f" hint-placeholder-count="7">
+      <button type="button" class="fl" role="listitem" aria-pressed="{{f.on}}" onClick="{{f.go}}" style="{{f.style}}">
+        <span class="hd tn" style="{{f.noStyle}}">{{f.no}}</span>
+        <span style="display:flex;flex-direction:column;align-items:flex-start;min-width:0">
+          <span style="font-size:14px;line-height:22px;font-weight:700">{{f.title}}</span>
+          <span style="{{f.subStyle}}">{{f.sub}}</span>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+  <sc-if value="{{inFlow}}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <p style="margin:0;font-size:12px;line-height:18px;font-weight:600;color:#9E978C">هدف</p>
+        <p style="margin:0;font-size:14px;line-height:22px;font-weight:600;color:#F3F1EC">{{fGoal}}</p>
+        <p style="margin:0;font-size:12px;line-height:18px;color:#9CC7A8">معیار موفقیت: {{fMetric}}</p>
+      </div>
+      <div style="position:relative;border-radius:12px;overflow:hidden;background:#F3F1EC;box-shadow:0 0 0 1px rgba(255,255,255,.1)">
+        <iframe src="{{thumbSrc}}" title="یوزر فلوی این جریان" tabindex="-1" aria-hidden="true" style="display:block;width:100%;height:92px;border:0;pointer-events:none;background:#F3F1EC"></iframe>
+        <button type="button" class="mapbtn" onClick="{{openMap}}" aria-label="بزرگ کردن یوزر فلوی این جریان" style="position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:zoom-in"></button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#F3F1EC;color:#141414;font-size:13px;line-height:20px;font-weight:700;align-self:flex-start">
+        <span aria-hidden="true" style="width:8px;height:8px;border-radius:999px;background:#141414"></span>{{fEntry}}
+      </div>
+      <ol aria-label="قدم‌های جریان" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0">
+        <sc-for list="{{nodes}}" as="n" hint-placeholder-count="7">
+          <li aria-current="{{n.cur}}" style="display:flex;flex-direction:row;gap:10px;align-items:stretch">
+            <span aria-hidden="true" style="width:14px;display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+              <span style="width:1.5px;height:10px;background:{{n.lineTop}}"></span>
+              <span style="{{n.dot}}"></span>
+              <span style="width:1.5px;flex:1;background:{{n.lineBot}}"></span>
+            </span>
+            <span style="{{n.style}}">
+              <span style="{{n.kStyle}}">{{n.k}}</span>
+              <span>{{n.label}}</span>
+            </span>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </sc-if>
+  <sc-if value="{{inTour}}" hint-placeholder-val="{{ true }}">
+    <div style="position:relative;margin-top:4px;border-radius:12px;overflow:hidden;background:#F3F1EC;box-shadow:0 0 0 1px rgba(255,255,255,.1)">
+      <iframe src="flows/ia.html" title="معماری اطلاعات" tabindex="-1" aria-hidden="true" style="display:block;width:100%;height:150px;border:0;pointer-events:none;background:#F3F1EC"></iframe>
+      <button type="button" class="mapbtn" onClick="{{openIA}}" aria-label="بزرگ کردن معماری اطلاعات" style="position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:zoom-in"></button>
+    </div>
+  </sc-if>
+  </div>
+  </sc-if>
+  <div style="margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;line-height:20px;color:#9E978C">
+    <span class="kb">Space</span> پخش و توقف · <span class="kb">←</span> <span class="kb">→</span> قدم بعد و قبل
+  </div>
+</aside>
+</sc-if>
+<main aria-label="پخش پروتوتایپ" style="flex:1;min-width:0;box-sizing:border-box;padding:20px 40px;display:flex;flex-direction:column;gap:12px">
 
   <div style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;height:56px">
     <div style="display:flex;flex-direction:row;align-items:center;gap:12px">
+      <sc-if value="{{noSide}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="pb" onClick="{{showSide}}" aria-label="باز کردن ستون جریان‌ها و معماری اطلاعات" title="جریان‌ها و معماری اطلاعات" style="height:40px;padding:0 12px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#F3F1EC;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;font-weight:600">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M15 4v16M8 10l2 2-2 2"></path></svg>جریان‌ها
+        </button>
+      </sc-if>
       <div aria-hidden="true" style="width:36px;height:36px;border-radius:11px;background:#F3F1EC;color:#141414;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;overflow:hidden;padding:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="100%" height="100%" style="display:block"><rect x="7" y="6" width="15" height="10" rx="2.4" fill="#F3F1EC" fill-opacity="0.42"/><rect x="10.5" y="8.5" width="15" height="10" rx="2.4" fill="#C9561D"/><rect x="5.5" y="16" width="21" height="10.5" rx="3.2" fill="#F3F1EC"/></svg></div>
       <div style="display:flex;flex-direction:column">
         <h1 style="margin:0;font-size:20px;font-weight:700;line-height:1.4">پروتوتایپ پول‌نما</h1>
-        <p style="margin:0;font-size:12px;color:#B5AEA3">همه‌ی جریان‌ها، با صفحه‌های واقعی</p>
+        <p style="margin:0;font-size:12px;color:#B5AEA3">{{subtitle}}</p>
       </div>
     </div>
 
@@ -52,7 +155,7 @@ input[type=range]{accent-color:#F3F1EC}
       <button type="button" class="pb" onClick="{{restart}}" aria-label="از اول" style="width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#F3F1EC;cursor:pointer;display:flex;align-items:center;justify-content:center">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg>
       </button>
-      <button type="button" class="pb" onClick="{{prev}}" aria-label="قدم قبل" style="width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#F3F1EC;cursor:pointer;display:flex;align-items:center;justify-content:center">
+      <button type="button" class="pb" onClick="{{prev}}" aria-label="{{prevLabel}}" title="{{prevLabel}}" disabled="{{atStart}}" style="width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#F3F1EC;cursor:pointer;display:flex;align-items:center;justify-content:center">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
       </button>
       <button type="button" onClick="{{toggle}}" aria-label="{{playLabel}}" style="display:flex;align-items:center;gap:8px;height:48px;padding:0 22px;border:0;border-radius:14px;background:#F3F1EC;color:#141414;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer">
@@ -64,7 +167,7 @@ input[type=range]{accent-color:#F3F1EC}
         </sc-if>
         <span>{{playLabel}}</span>
       </button>
-      <button type="button" class="pb" onClick="{{next}}" aria-label="قدم بعد" style="width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#F3F1EC;cursor:pointer;display:flex;align-items:center;justify-content:center">
+      <button type="button" class="pb" onClick="{{next}}" aria-label="{{nextLabel}}" title="{{nextLabel}}" disabled="{{atEnd}}" style="width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#F3F1EC;cursor:pointer;display:flex;align-items:center;justify-content:center">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
       </button>
     </div>
@@ -73,9 +176,32 @@ input[type=range]{accent-color:#F3F1EC}
       <label for="pp-speed" style="font-size:14px;color:#B5AEA3">سرعت</label>
       <input id="pp-speed" type="range" min="0.5" max="3" step="0.25" value="{{speed}}" onChange="{{onSpeed}}" style="width:140px">
       <span class="tn" style="width:44px;font-size:14px;font-weight:700">{{speedLabel}}</span>
-      <span class="tn" style="font-size:14px;color:#B5AEA3;white-space:nowrap">{{counter}}</span>
+      <span class="tn" aria-label="{{counterLabel}}" style="font-size:14px;color:#B5AEA3;white-space:nowrap">{{counter}}</span>
+      <button type="button" class="pb" onClick="{{manual}}" aria-label="تست دستی: اپ واقعی را تمام‌صفحه باز کن" title="تست دستی" style="height:40px;padding:0 14px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#F3F1EC;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;font-weight:600;white-space:nowrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"></path><path d="M13 10a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L5.5 14a2 2 0 0 1 3-2.6L9 12"></path></svg>تست دستی
+      </button>
+      <button type="button" class="pb" onClick="{{toggleFs}}" aria-label="{{fsLabel}}" title="{{fsLabel}}" style="width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#F3F1EC;cursor:pointer;display:flex;align-items:center;justify-content:center">
+        <sc-if value="{{notFs}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></sc-if>
+        <sc-if value="{{isFs}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"></path></svg></sc-if>
+      </button>
     </div>
   </div>
+
+  <nav aria-label="مسیر" style="display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;height:32px">
+    <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:row;align-items:center;gap:6px;font-size:13px;line-height:20px;color:#B5AEA3;white-space:nowrap">
+      <sc-for list="{{crumbs}}" as="b" hint-placeholder-count="3">
+        <li style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="{{b.sepStyle}}">›</span><span aria-current="{{b.cur}}" style="{{b.style}}">{{b.label}}</span></li>
+      </sc-for>
+    </ol>
+    <div style="display:flex;flex-direction:row;align-items:center;gap:10px;font-size:13px;line-height:20px;color:#B5AEA3;white-space:nowrap">
+      <span>{{wayText}}</span>
+      <sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="pb" onClick="{{goBack}}" style="height:32px;padding:0 12px;border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#F3F1EC;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-4-4 4-4"></path><path d="M5 10h9a5 5 0 0 1 0 10h-2"></path></svg>{{backLabel}}
+        </button>
+      </sc-if>
+    </div>
+  </nav>
 
   <div style="position:relative;width:1280px;height:800px;border-radius:16px;overflow:hidden;background:#F3F1EC;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)">
     <div style="{{innerStyle}}">
@@ -99,6 +225,14 @@ input[type=range]{accent-color:#F3F1EC}
   <div style="display:flex;flex-direction:row;align-items:flex-start;gap:16px;min-height:60px">
     <p style="margin:0;flex-shrink:0;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:14px;font-weight:600;color:#E8E2D8">{{chapterName}}</p>
     <p aria-live="polite" style="margin:0;font-size:18px;font-weight:600;line-height:1.6;color:#FFFFFF">{{caption}}</p>
+    <sc-if value="{{flowDone}}" hint-placeholder-val="{{ false }}">
+      <div role="group" aria-label="بعد از این جریان" style="display:flex;flex-direction:row;gap:8px;margin-right:auto;flex-shrink:0">
+        <button type="button" class="pb" onClick="{{replay}}" style="height:40px;padding:0 14px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#F3F1EC;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">دوباره ببین</button>
+        <sc-if value="{{hasNextFlow}}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{nextFlow}}" style="height:40px;padding:0 16px;border:0;border-radius:12px;background:#F3F1EC;color:#141414;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">{{nextFlowLabel}}</button>
+        </sc-if>
+      </div>
+    </sc-if>
   </div>
 
   <div style="display:flex;flex-direction:column;gap:10px">
@@ -111,13 +245,25 @@ input[type=range]{accent-color:#F3F1EC}
       </sc-for>
     </div>
   </div>
+</main>
+<sc-if value="{{mapOpen}}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-labelledby="map-title" style="position:absolute;inset:0;z-index:50;background:rgba(20,18,15,.8);display:flex;padding:28px">
+    <div style="position:relative;flex:1;min-width:0;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#F3F1EC;color:#141414;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)">
+      <h2 id="map-title" class="pp-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{mapTitle}}</h2>
+      <button type="button" id="pp-map-close" onClick="{{closeMap}}" aria-label="بستن (Esc)" title="بستن (Esc)" style="position:absolute;top:44px;left:44px;z-index:2;width:40px;height:40px;border:0;border-radius:12px;background:#141414;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <iframe id="pp-map" src="{{mapSrc}}" title="{{mapTitle}}" style="flex:1;width:100%;border:0;background:#F3F1EC"></iframe>
+    </div>
+  </div>
+</sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1100}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1720,"height":1100}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { i: 0, playing: false, speed: 1 };
+    this.state = { i: 0, playing: false, speed: 1, f: -1, tab: 'fl', side: true, fs: false, back: [], map: false, fit: true };
     const CK = { 0: false, 1: false, 2: true, 3: true, 4: false, 5: true, 6: true };
     this.CH = ['۰ · اولین استفاده', '۱ · داشبورد', '۲ · ثبت سریع', '۳ · تراکنش‌ها', '۴ · صورت‌حساب بانک', '۵ · بودجه', '۶ · گزارش‌ها', '۷ · تنظیمات'];
     this.S = [
@@ -158,28 +304,143 @@ class Component extends DCLogic {
       { c: 7, s: 'set', dm: {}, y: 420, d: 3400, t: 'کلیدهای تک‌حرفی را می‌شود خاموش کرد؛ برای کسی که با صفحه‌خوان کار می‌کند.' },
       { c: 7, s: 'set', dm: { alwaysHide: true }, y: 700, d: 4000, t: 'اطلاعات تو، به زبان ساده. خروجی و حذف همیشه رایگان، بدون پرسش «چرا؟».' }
     ];
+    // User flows (same six as flows/user-flows.html). Each step: r = index into this.S (reused), or a new step; n = node in the sidebar path.
+    const T = (n, x) => ({ n, ...x });
+    this.FL = [
+      { no: '۰', title: 'اولین استفاده', sub: 'نگار و سارا · بدون ثبت‌نام', goal: 'دیدن ارزش قبل از هر ثبت‌نام', metric: 'اولین ثبت زیر ۲ دقیقه', entry: 'باز کردن پول‌نما، بدون ثبت‌نام',
+        nodes: [['screen', 'معرفی: سه کار، بدون حسابداری', 'b'], ['act', 'نوشتن درآمد ماه', 'c'], ['dec', 'درآمد ثابت یا متغیر؟', 'd'], ['dec', 'الان بودجه بگذاری؟', 'f'], ['screen', 'کیف خالی + سه قدم بعدی', 'g'], ['end', 'اولین ثبت با N ← جریان ۱', 'h']],
+        steps: [T(0, { r: 0 }), T(1, { r: 1 }),
+          T(2, { s: 'ob', dm: { step: 2, inc: '۳۵۰۰۰۰۰۰', kind: 'fix' }, d: 3000, t: 'درآمد ثابت: سقف روزانه از درآمد ماه حساب می‌شود.' }),
+          T(2, { r: 2 }), T(3, { r: 3 }), T(4, { r: 4 }),
+          T(5, { s: 'main', dm: { view: 'empty' }, d: 3000, k: 'N', t: 'پایان این جریان: یک کلید، N، و اولین خرج ثبت می‌شود. ادامه در جریان ۱.' })] },
+      { no: '۱', title: 'ثبت سریع خرج', sub: 'نگار و رضا · زیر ۵ ثانیه', goal: 'ثبت یک خرج بدون فکر کردن', metric: 'زیر ۵ ثانیه، بدون موس', entry: 'از هر صفحه: کلید N',
+        nodes: [['screen', 'ثبت سریع، مکان‌نما در مبلغ', 'b'], ['act', 'تایپ مبلغ، با کوتاه‌نویسی', 'c'], ['warn', 'واحد مشکوک: حدس، نه خطا', 'd1'], ['sys', 'پیشنهاد دسته از توضیح', 'f'], ['warn', 'صفر اضافه؟ ۸ برابر میانگین', 'g1'], ['act', 'Enter', 'h'], ['end', 'رسید + برگرداندن ۱۰ ثانیه', 'j']],
+        steps: [T(0, { r: 10 }), T(0, { r: 11 }), T(1, { r: 13 }), T(2, { r: 12 }),
+          T(3, { s: 'qa', dm: { amt: '۲۴۰٬۰۰۰', note: 'کافه' }, d: 3200, t: 'توضیح «کافه» بود، پس دسته‌ی «رستوران و کافه» پیشنهاد شد. عوض کردنش: Tab، بعد یک عدد.' }),
+          T(4, { r: 14, t: 'اگر یک صفر اضافه بزنی: ۲ میلیون و ۴۰۰ هزار برای کافه ۸ برابر میانگین است. فقط می‌پرسیم.' }),
+          T(5, { r: 15 }), T(6, { r: 16 })] },
+      { no: '۲', title: 'واردکردن صورت‌حساب اکسل', sub: 'رضا · صفر ردیف تکراری', goal: 'ثبت یکجای خرج‌های هفته', metric: 'صفر ردیف تکراری', entry: 'تراکنش‌ها ← واردکردن صورت‌حساب',
+        nodes: [['screen', 'انتخاب بانک + راهنمای اکسل', 'b'], ['err', 'فایل PDF: «چیزی ثبت نشد»', 'd1'], ['sys', 'خواندن روی دستگاه، کنار گذاشتن تکراری‌ها', 'e'], ['warn', 'ردیف بی‌دسته ثبت نمی‌شود', 'h1'], ['end', 'ثبت ردیف‌ها', 'i']],
+        steps: [T(0, { r: 22 }), T(1, { r: 23 }),
+          T(2, { s: 'imp', dm: { stage: 'review', checked: CK }, d: 4400, t: 'فایل روی همین دستگاه خوانده شد. دو ردیف همان مبلغ را در دو روز گذشته دارند، پس انتخاب نشده‌اند.' }),
+          T(3, { s: 'imp', dm: { stage: 'review', checked: { ...CK, 4: true } }, d: 4000, t: 'کارت‌به‌کارت دسته ندارد. تا دسته نگیرد ثبت نمی‌شود؛ پس «تلی از تراکنش‌های بی‌دسته» نمی‌ماند.' }),
+          T(4, { s: 'tx', dm: { toast: '۵ ردیف از صورت‌حساب ثبت شد · ۲ تکراری کنار رفت' }, d: 3800, t: 'ثبت شد، و گفته می‌شود چه چیزی کنار رفت.' })] },
+      { no: '۳', title: 'تعیین و پیگیری بودجه', sub: 'سارا و نگار · نارنجی، نه قرمز', goal: 'دانستن اینکه از امروز روزی چقدر', metric: 'عدد مانده در نگاه اول', entry: 'تب «بودجه»',
+        nodes: [['dec', 'این ماه سقف داری؟', 'b'], ['screen', 'نه: سه پیشنهاد از ماه پیش', 'b1'], ['screen', 'مانده + سرعت خرج', 'c'], ['screen', 'رنگ کارت یعنی وضعیت', 'd'], ['act', 'کلیک روی «رستوران و کافه»', 'e'], ['end', '۵ تراکنش پشت این عدد', 'f']],
+        steps: [T(1, { r: 28 }), T(2, { r: 25 }),
+          T(3, { s: 'bud', dm: {}, y: 520, d: 4200, t: 'سفید یعنی روی مسیر، هلویی یعنی مراقب باش، نارنجی یعنی بالای سقف. قرمز نداریم.' }),
+          T(4, { r: 26 }), T(5, { r: 27 })] },
+      { no: '۴', title: 'گزارش و اشتراک با لینک', sub: 'رضا · گزارش برای همسر', goal: 'فهمیدن ماه و نشان دادنش', metric: 'جواب «یعنی چه» در یک جمله', entry: 'تب «گزارش‌ها»',
+        nodes: [['dec', 'دست‌کم ۷ روز ثبت؟', 'b'], ['screen', 'نه: پیشرفت، نه گزارش', 'b1'], ['screen', 'اول جمله، بعد نمودار', 'c'], ['act', 'انتخاب ماه', 'd'], ['act', 'گیرنده چه ببیند', 'f'], ['act', 'با چه کسی، تا کی', 'g'], ['end', 'لینک ساخته شد', 'j']],
+        steps: [T(1, { r: 32 }), T(2, { r: 29 }),
+          T(3, { s: 'rep', dm: { m: 1 }, d: 2800, t: 'روی هر ماه که بروی، جمله‌ی بالا هم برای همان ماه عوض می‌شود.' }),
+          T(3, { r: 30 }),
+          T(4, { s: 'rep', dm: { m: 5, share: true }, y: 360, d: 4000, t: 'اشتراک برای یک نفر: اول اینکه چه ببیند. ریز خریدها پیش‌فرض خاموش است.' }),
+          T(5, { s: 'rep', dm: { m: 5, share: true, who: '۰۹۱۲ ۳۴۵ ۶۷۸۹', shExp: '7' }, y: 360, d: 3800, t: 'با چه کسی و تا کی. لینک فقط با ورود همان نفر باز می‌شود.' }),
+          T(6, { s: 'rep', dm: { m: 5, share: true, made: true, who: '۰۹۱۲ ۳۴۵ ۶۷۸۹', shExp: '7' }, y: 360, d: 4200, t: 'لینک ساخته شد. «برداشتن دسترسی» همیشه کنارش است.' })] },
+      { no: '۵', title: 'اصلاح و حذف تراکنش', sub: 'رضا · بدون «مطمئنی؟»', goal: 'درست کردن اشتباه بدون ترس', metric: 'صفر اطلاعات گم‌شده', entry: 'تب «تراکنش‌ها»',
+        nodes: [['sys', 'بارگذاری: اسکلت صفحه', 'b1'], ['err', 'خطا: اطلاعات روی دستگاه است', 'b2'], ['screen', 'خالی: اولین خرجت را ثبت کن', 'c1'], ['screen', 'یک رسید برای هر روز', 'd'], ['act', 'کلیک روی ردیف', 'e'], ['screen', 'ویرایش در ستون کناری', 'f'], ['end', 'حذف + برگرداندن', 'h1']],
+        steps: [T(0, { r: 20 }), T(1, { r: 21 }),
+          T(2, { s: 'tx', dm: { view: 'empty' }, d: 3000, t: 'اگر هنوز چیزی ثبت نشده: دو راه شروع، ثبت با N یا اکسل بانک.' }),
+          T(3, { r: 17 }), T(3, { r: 18 }), T(4, { r: 19, t: 'روی ردیف کلیک کن.' }),
+          T(5, { s: 'tx', dm: { sel: 'a1' }, d: 3400, t: 'ویرایش در همان ستون کناری، به شکل یک رسید کامل؛ صفحه عوض نمی‌شود.' }),
+          T(6, { s: 'tx', dm: { deleted: ['a1'], toast: '«تاکسی اینترنتی» حذف شد' }, d: 4000, t: 'حذف بدون پنجره‌ی «مطمئنی؟»؛ به‌جایش ۱۰ ثانیه برای برگرداندن.' })] }
+    ];
+    this.FL.forEach((F) => { F.steps = F.steps.map((x) => x.r != null ? { ...this.S[x.r], ...x, t: x.t || this.S[x.r].t } : x); });
   }
-  componentDidMount() { this.schedule(); }
+  // where you came from: every jump (flow pick, IA click) pushes the old place
+  jump(f, i, play) {
+    const back = this.state.back.concat([{ f: this.state.f, i: this.state.i }]).slice(-8);
+    this.setState({ f, i, back, ended: false, playing: play === undefined ? this.state.playing : play });
+  }
+  goBack() {
+    const b = this.state.back; if (!b.length) return;
+    const t = b[b.length - 1];
+    this.setState({ f: t.f, i: t.i, back: b.slice(0, -1), ended: false, playing: false });
+  }
+  where(f, i) {
+    if (f < 0) return 'تور کامل، ' + this.CH[this.S[i].c].replace(/^.*· /, '');
+    return 'جریان ' + this.FL[f].no + '، قدم ' + (i + 1).toLocaleString('fa-IR');
+  }
+  setFit(fit) { this.setState({ fit }); const fr = document.getElementById('pp-map'); if (fr && fr.contentWindow) fr.contentWindow.postMessage({ fit }, '*'); }
+  closeMap() { this.setState({ map: false }); setTimeout(() => { const b = document.querySelector('.mapbtn'); if (b) b.focus(); }, 60); }
+  list() { return this.state.f < 0 ? this.S : this.FL[this.state.f].steps; }
+  pick(f) { if (f === this.state.f) { this.setState({ i: 0, ended: false, playing: true }); return; } this.jump(f, 0, f >= 0 ? true : this.state.playing); }
+  componentDidMount() {
+    // deep link: ?f=<flow>&i=<step>&tab=ia&side=0 opens that exact place (and skips the start screen)
+    const q = new URLSearchParams(location.search);
+    if (q.has('f') || q.has('i') || q.has('tab') || q.has('side')) {
+      const f = Math.max(-1, Math.min(this.FL.length - 1, parseInt(q.get('f') ?? '-1', 10) || 0));
+      const L = f < 0 ? this.S : this.FL[f].steps;
+      const i = Math.max(0, Math.min(L.length - 1, (parseInt(q.get('i') || '1', 10) || 1) - 1));
+      this.setState({ f, i, tab: q.get('tab') === 'ia' ? 'ia' : 'fl', side: q.get('side') !== '0', playing: false });
+    }
+    this.schedule();
+    this.onKey = (e) => {
+      if (document.getElementById('intro') || document.getElementById('app')) return;
+      const t = e.target, tag = t && t.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable) || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Escape' && this.state.map) { e.preventDefault(); this.closeMap(); return; }
+      const v = this.renderVals();
+      if (e.key === ' ' && tag !== 'BUTTON') { e.preventDefault(); v.toggle(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); v.next(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); v.prev(); }
+    };
+    this.onMsg = (e) => { if (e.data && e.data.ppClose && this.state.map) this.closeMap(); };
+    addEventListener('message', this.onMsg);
+    this.onFs = () => this.setState({ fs: !!document.fullscreenElement });
+    addEventListener('keydown', this.onKey);
+    document.addEventListener('fullscreenchange', this.onFs);
+  }
   componentDidUpdate(pp, ps) {
     ps = ps || {};
-    if (ps.i !== this.state.i || ps.playing !== this.state.playing || ps.speed !== this.state.speed) this.schedule();
+    if (ps.side !== undefined && ps.side !== this.state.side) setTimeout(() => dispatchEvent(new Event('resize')), 0);
+    const st = this.state;
+    if (ps.i !== st.i || ps.f !== st.f || ps.tab !== st.tab || ps.side !== st.side) {
+      try { history.replaceState(null, '', location.pathname + '?f=' + st.f + '&i=' + (st.i + 1) + (st.tab === 'ia' ? '&tab=ia' : '') + (st.side ? '' : '&side=0')); } catch (e) { }
+    }
+    if (ps.i !== this.state.i || ps.f !== this.state.f || ps.playing !== this.state.playing || ps.speed !== this.state.speed) this.schedule();
   }
-  componentWillUnmount() { clearTimeout(this.t); }
+  componentWillUnmount() { clearTimeout(this.t); removeEventListener('keydown', this.onKey); removeEventListener('message', this.onMsg); document.removeEventListener('fullscreenchange', this.onFs); }
   schedule() {
     clearTimeout(this.t);
     const { i, playing, speed } = this.state;
     if (!playing) return;
-    const ms = this.S[i].d / speed;
+    const L = this.list(); const ms = L[i].d / speed;
     this.t = setTimeout(() => {
-      if (i >= this.S.length - 1) this.setState({ playing: false, ended: true });
+      if (i >= L.length - 1) this.setState({ playing: false, ended: true });
       else this.setState({ i: i + 1 });
     }, ms);
   }
   renderVals() {
     const { i, playing, speed } = this.state;
-    const N = this.S.length;
-    const st = this.S[i];
+    const L = this.list(); const N = L.length; const F = this.state.f >= 0 ? this.FL[this.state.f] : null;
+    const st = L[i];
     const fa = (n) => n.toLocaleString('fa-IR');
+    const SN = { ob: 'معرفی', main: 'کیف', qa: 'ثبت سریع', tx: 'تراکنش‌ها', imp: 'واردکردن صورت‌حساب', bud: 'بودجه', rep: 'گزارش‌ها', set: 'تنظیمات' };
+    // name of step j: in a flow, its node in the sidebar path; in the tour, its screen (and chapter when it changes)
+    const STEP = (j) => { const x = L[j]; if (F) return x.n === st.n ? 'ادامه‌ی «' + F.nodes[x.n][1] + '»' : F.nodes[x.n][1]; return x.c !== st.c ? this.CH[x.c].replace(/^.*· /, 'فصل ') : 'صفحه‌ی ' + SN[x.s]; };
+    const CID = F ? F.nodes[st.n][2] : '';
+    const SEG = (on) => 'height:30px;padding:0 10px;border:0;border-radius:8px;font-family:inherit;font-size:13px;cursor:pointer;' + (on ? 'background:#FFFFFF;color:#141414;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)' : 'background:transparent;color:#6B665F;font-weight:500');
+    const TAB = (on) => 'height:32px;padding:0 12px;border:0;border-radius:9px;font-family:inherit;font-size:13px;cursor:pointer;' + (on ? 'background:#F3F1EC;color:#141414;font-weight:700' : 'background:transparent;color:#CFC8BC;font-weight:500');
+    // information architecture (d = depth); s = screen key, so the current screen is marked and clickable
+    const IA = [
+      { label: 'معرفی', s: 'ob', d: 0, tag: 'فقط بار اول' },
+      { label: 'نوار بالا · در همه‌ی صفحه‌ها', d: 0, gap: 1 },
+      { label: 'کیف (خانه)', s: 'main', d: 1, tag: 'مانده، سقف روزانه' },
+      { label: 'تراکنش‌ها', s: 'tx', d: 1, tag: 'رسید هر روز', m: (dm) => !(dm.sel || dm.deleted || dm.drill) },
+      { label: 'ویرایش و حذف', s: 'tx', d: 2, tag: 'ستون کناری', m: (dm) => !!(dm.sel || dm.deleted) },
+      { label: 'واردکردن صورت‌حساب', s: 'imp', d: 2, tag: 'اکسل بانک' },
+      { label: 'بودجه', s: 'bud', d: 1, tag: 'کارت دسته‌ها' },
+      { label: 'تراکنش‌های یک دسته', s: 'tx', d: 2, tag: 'از کلیک روی کارت', m: (dm) => !!dm.drill },
+      { label: 'گزارش‌ها', s: 'rep', d: 1, tag: '۶ ماه', m: (dm) => !dm.share },
+      { label: 'اشتراک با لینک، PDF، اکسل', s: 'rep', d: 2, tag: 'ستون کناری', m: (dm) => !!dm.share },
+      { label: 'تنظیمات', s: 'set', d: 1, tag: 'اطلاعات تو' },
+      { label: 'لایه‌های سراسری', d: 0, gap: 1 },
+      { label: 'ثبت سریع', s: 'qa', d: 1, tag: 'کلید N' },
+      { label: 'پنهان کردن مبلغ‌ها', d: 1, tag: 'کلید H' },
+      { label: 'انتخاب ماه', d: 1, tag: 'برای همه‌ی صفحه‌ها' }
+    ];
     const ended = !!this.state.ended && !playing;
     const sh = {}; ['ob', 'main', 'qa', 'tx', 'imp', 'bud', 'rep', 'set'].forEach((k) => { sh[k] = st.s === k; });
     const go = (j) => this.setState({ i: Math.max(0, Math.min(N - 1, j)), ended: false });
@@ -189,7 +450,7 @@ class Component extends DCLogic {
       innerStyle: 'position:absolute;top:0;left:0;width:1280px;transition:transform .7s cubic-bezier(.4,0,.2,1);transform:translateY(-' + (st.y || 0) + 'px)',
       key: st.k || false,
       caption: st.t,
-      chapterName: this.CH[st.c],
+      chapterName: F ? 'جریان ' + F.no + ' · ' + F.title : this.CH[st.c],
       counter: fa(i + 1) + ' / ' + fa(N),
       playing, paused: !playing,
       playLabel: playing ? 'توقف' : (ended ? 'پخش دوباره' : 'پخش'),
@@ -201,17 +462,85 @@ class Component extends DCLogic {
       speedLabel: fa(speed) + '×',
       onSpeed: (e) => this.setState({ speed: parseFloat(e.target.value) || 1 }),
       barStyle: 'position:absolute;top:0;bottom:0;right:0;border-radius:999px;background:#F3F1EC;width:' + (frac * 100).toFixed(2) + '%;transition:width ' + (playing ? Math.round(st.d / speed) : 200) + 'ms linear',
+      rootStyle: 'position:relative;width:' + (this.state.side ? 1720 : 1360) + 'px;height:1100px;box-sizing:border-box;background:#1C1A17;color:#F3F1EC;font-family:Vazirmatn,system-ui,sans-serif;display:flex;flex-direction:row',
+      side: this.state.side, noSide: !this.state.side,
+      hideSide: () => this.setState({ side: false }), showSide: () => this.setState({ side: true }),
+      tabFl: this.state.tab === 'fl' ? 'true' : 'false', tabIa: this.state.tab === 'ia' ? 'true' : 'false',
+      tabFlOn: this.state.tab === 'fl', tabIaOn: this.state.tab === 'ia',
+      showFlows: () => this.setState({ tab: 'fl' }), showIA: () => this.setState({ tab: 'ia' }),
+      tabFlStyle: TAB(this.state.tab === 'fl'), tabIaStyle: TAB(this.state.tab === 'ia'),
+      isFs: this.state.fs, notFs: !this.state.fs, fsLabel: this.state.fs ? 'خروج از تمام‌صفحه' : 'تمام‌صفحه',
+      toggleFs: () => { const de = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (de.requestFullscreen) de.requestFullscreen().catch(() => {}); },
+      atStart: i === 0, atEnd: i === N - 1,
+      prevLabel: i > 0 ? 'قدم قبل: ' + STEP(i - 1) : 'اولین قدم است',
+      nextLabel: i < N - 1 ? 'قدم بعد: ' + STEP(i + 1) : 'آخرین قدم است',
+      counterLabel: 'قدم ' + fa(i + 1) + ' از ' + fa(N),
+      crumbs: [F ? 'جریان ' + F.no + ' · ' + F.title : 'تور کامل', F ? 'قدم ' + fa(i + 1) + ' از ' + fa(N) : this.CH[st.c], 'صفحه‌ی ' + SN[st.s]].map((label, j) => ({ label, cur: j === 2 ? 'location' : 'false',
+        sepStyle: j === 0 ? 'display:none' : 'color:#6B665F', style: j === 2 ? 'color:#F3F1EC;font-weight:700' : '' })),
+      wayText: i < N - 1 ? 'بعدی: ' + STEP(i + 1) : (F ? 'پایان جریان؛ پایین، جریان بعدی را انتخاب کن' : 'پایان تور'),
+      canBack: this.state.back.length > 0,
+      backLabel: this.state.back.length ? 'برگشت به ' + this.where(this.state.back[this.state.back.length - 1].f, this.state.back[this.state.back.length - 1].i) : '',
+      goBack: () => this.goBack(),
+      flowDone: !!F && i === N - 1 && !playing,
+      replay: () => this.setState({ i: 0, playing: true, ended: false }),
+      hasNextFlow: !!F && this.state.f < this.FL.length - 1,
+      nextFlowLabel: F && this.FL[this.state.f + 1] ? 'جریان بعدی: ' + this.FL[this.state.f + 1].title : '',
+      nextFlow: () => this.jump(this.state.f + 1, 0, true),
+      manual: (e) => { this.setState({ playing: false }); if (window.ppManual) window.ppManual(e && e.currentTarget); },
+      openIA: () => { this.setState({ map: 'ia', playing: false }); setTimeout(() => { const b = document.getElementById('pp-map-close'); if (b) b.focus(); }, 60); },
+      mapOpen: !!this.state.map,
+      openMap: () => { this.setState({ map: true, fit: true, playing: false }); setTimeout(() => { const b = document.getElementById('pp-map-close'); if (b) b.focus(); }, 60); },
+      closeMap: () => this.closeMap(),
+      thumbSrc: F ? 'flows/index.html?only=' + this.state.f + '&thumb' : 'about:blank',
+      mapSrc: this.state.map === 'ia' || !F ? 'flows/ia.html' : 'flows/index.html?only=' + this.state.f + '&thumb',
+      mapHref: F ? 'flows/index.html?only=' + this.state.f + '#' + CID : 'flows/index.html',
+      mapTitle: this.state.map === 'ia' || !F ? 'معماری اطلاعات' : 'یوزر فلو · جریان ' + F.no + ' · ' + F.title,
+      mapHere: F ? F.nodes[st.n][1] : '',
+      fitOn: this.state.fit ? 'true' : 'false', fitOff: this.state.fit ? 'false' : 'true',
+      fitStyle: SEG(this.state.fit), realStyle: SEG(!this.state.fit),
+      mapFitOn: () => this.setFit(true), mapFitOff: () => this.setFit(false),
+      ia: IA.map((x) => {
+        const dm0 = st.dm || {}; const cur = !!x.s && x.s === st.s && (!x.m || x.m(dm0));
+        const link = !!x.s;
+        return { label: x.label, tag: cur ? 'اینجایی' : (x.tag || ''), link, text: !link, cur: cur ? 'page' : 'false',
+          go: () => { const ok = (y) => y.s === x.s && (!x.m || x.m(y.dm || {})); let k = L.findIndex(ok); if (k >= 0) this.jump(this.state.f, k, false); else { k = this.S.findIndex(ok); this.jump(-1, k >= 0 ? k : this.S.findIndex((y) => y.s === x.s), false); } },
+          liStyle: 'padding-right:' + (x.d === 2 ? 28 : x.d * 10) + 'px;' + (x.gap ? 'margin-top:8px' : ''),
+          style: 'display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;width:100%;box-sizing:border-box;text-align:right;padding:' + (x.d ? '5px 10px' : '7px 10px') + ';border:0;border-radius:10px;font-family:inherit;font-size:' + (x.d ? 13 : 14) + 'px;line-height:20px;' +
+            (cur ? 'background:#F3F1EC;color:#141414;font-weight:700;' : 'background:transparent;color:' + (x.d === 2 ? '#CFC8BC' : link ? '#F3F1EC' : '#9E978C') + ';font-weight:' + (x.d === 1 ? 600 : 500) + ';') + (link ? 'cursor:pointer;' : '') + (x.d === 2 && !cur ? 'border-right:1.5px solid rgba(255,255,255,.16);border-radius:0;' : ''),
+          tagStyle: 'font-size:11px;line-height:16px;font-weight:600;white-space:nowrap;color:' + (cur ? '#C9561D' : '#9E978C') };
+      }),
+      subtitle: F ? 'جریان ' + F.no + ' · ' + F.title : 'تور کامل، با صفحه‌های واقعی',
+      inFlow: !!F, inTour: !F,
+      fGoal: F ? F.goal : '', fMetric: F ? F.metric : '', fEntry: F ? F.entry : '',
+      flows: [{ no: '▶', title: 'تور کامل', sub: fa(this.S.length) + ' قدم در ۸ فصل', k: -1 }].concat(this.FL.map((x, k) => ({ ...x, k }))).map((x) => {
+        const on = this.state.f === x.k;
+        return { no: x.no, title: x.title, sub: x.sub, on: on ? 'true' : 'false', go: () => this.pick(x.k),
+          style: 'display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;text-align:right;padding:' + (F && !on ? '6px 12px' : '10px 12px') + ';border-radius:14px;border:0;cursor:pointer;font-family:inherit;transition:background .15s;' + (on ? 'background:#F3F1EC;color:#141414' : 'background:rgba(255,255,255,.05);color:#F3F1EC'),
+          noStyle: (F && !on ? 'width:26px;height:26px;font-size:14px !important;' : 'width:32px;height:32px;') + 'flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;' + (on ? 'background:#141414;color:#F3F1EC' : 'background:rgba(255,255,255,.08);color:#F3F1EC'),
+          subStyle: (F && !on ? 'display:none;' : '') + 'font-size:12px;line-height:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;color:' + (on ? '#6B665F' : '#9E978C') };
+      }),
+      nodes: F ? F.nodes.map(([type, label, cid], j) => {
+        const cur = j === st.n, done = j < st.n;
+        const K = { screen: 'صفحه', act: 'کار کاربر', sys: 'کار سیستم', dec: 'تصمیم', warn: 'هشدار نرم', err: 'خطا', end: 'پایان' }[type];
+        const C = { screen: '#F3F1EC', act: 'transparent', sys: '#8A847A', dec: '#F3F1EC', warn: '#F1C29C', err: '#E9A296', end: '#9CC7A8' }[type];
+        const ln = (on) => on ? 'rgba(243,241,236,.55)' : 'rgba(255,255,255,.12)';
+        return { cur: cur ? 'step' : 'false', label: done ? label + '  ✓' : label, k: K,
+          lineTop: j === 0 ? 'transparent' : ln(j <= st.n), lineBot: j === F.nodes.length - 1 ? 'transparent' : ln(j < st.n),
+          dot: 'width:12px;height:12px;flex-shrink:0;box-sizing:border-box;margin:5px 0;border-radius:' + (type === 'dec' ? '2px;transform:rotate(45deg) scale(.85)' : '999px') + ';background:' + C + ';border:1.5px solid ' + (type === 'act' ? '#F3F1EC' : C) + ';' + (cur ? 'box-shadow:0 0 0 4px rgba(243,241,236,.18)' : '') + ';opacity:' + (cur || done ? 1 : .45),
+          style: 'display:flex;flex-direction:column;flex:1;min-width:0;margin:3px 0;padding:6px 10px;border-radius:10px;font-size:13px;line-height:20px;transition:background .25s,color .25s;' + (cur ? 'background:#F3F1EC;color:#141414;font-weight:700' : done ? 'color:#CFC8BC;font-weight:500' : 'color:#7E776D;font-weight:500'),
+          kStyle: 'font-size:11px;line-height:16px;font-weight:600;color:' + (cur ? (type === 'warn' ? '#A8431A' : type === 'err' ? '#9E2B1E' : type === 'end' ? '#1F4A2B' : '#6B665F') : '#7E776D') };
+      }) : [],
       chapters: this.CH.map((label, c) => {
         const first = this.S.findIndex((x) => x.c === c);
-        const on = st.c === c;
-        return { label, current: on ? 'step' : 'false', go: () => this.setState({ i: first, ended: false }),
+        const on = !F && st.c === c;
+        return { label, current: on ? 'step' : 'false', go: () => this.setState({ f: -1, i: first, ended: false }),
           style: 'height:36px;padding:0 14px;border-radius:10px;font-family:inherit;font-size:14px;cursor:pointer;' + (on ? 'background:#F3F1EC;color:#141414;font-weight:700;border:1px solid #F3F1EC' : 'background:transparent;color:#B5AEA3;font-weight:500;border:1px solid rgba(255,255,255,.14)') };
       })
     };
   }
 }
 </script>
-<script src="./fit.js?v=e2d0497c"></script>
-<script src="./intro.js?v=aa785d07"></script>
+<script src="./fit.js?v=ebfdf596"></script>
+<script src="./intro.js?v=664226ef"></script>
 </body>
 </html>

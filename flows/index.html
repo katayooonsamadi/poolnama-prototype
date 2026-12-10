@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>پول‌نما · جریان‌های کاربر</title>
+<style>
+@font-face{font-family:'Vazirmatn';src:url(../_blob/53d0e68f5bc0de675dbf77ef67ad4135) format('woff2');font-weight:400}
+@font-face{font-family:'Vazirmatn';src:url(../_blob/b973a8a2dedde4129dd2155921690279) format('woff2');font-weight:500}
+@font-face{font-family:'Vazirmatn';src:url(../_blob/a8b5ea1d3ee6c95cc534a9c38dc695a4) format('woff2');font-weight:600}
+@font-face{font-family:'Vazirmatn';src:url(../_blob/617090c9e8aa737fcf257ca069e1fe2f) format('woff2');font-weight:700}
+@font-face{font-family:'Estedad';src:url(../_blob/2c04e5c2e81c4602367566b190a7c099) format('woff2');font-weight:800}
+:root{--ink:#141414;--ink2:#3B3833;--mute:#6B665F;--line:#E6E1D8;--paper:#F3F1EC;--card:#FFFFFF;--care:#FDEBDA;--over:#C9561D;--over-t:#A8431A;--done:#EAF2EC;--done-t:#1F4A2B;--err:#FBE6E2;--err-t:#9E2B1E;--sys:#EAE5DC}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Vazirmatn',system-ui,sans-serif}
+main{padding:64px 56px 80px;width:max-content;min-width:100%}
+h1{font-family:'Estedad','Vazirmatn';font-weight:800;font-size:64px;line-height:72px;margin:6px 0 12px}
+.eyebrow{font-size:12px;line-height:18px;font-weight:600;color:var(--mute)}
+.lead{font-size:20px;line-height:32px;color:var(--ink2);max-width:880px;margin:0 0 28px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--card);border-radius:16px;padding:14px 20px;max-width:1180px;margin-bottom:24px}
+.legend span{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:20px;color:var(--ink2);font-weight:500}
+.legend i{display:inline-block;width:26px;height:16px;border-radius:5px}
+.flow{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.fh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.fh h2{font-family:'Estedad','Vazirmatn';font-weight:800;font-size:28px;line-height:36px;margin:0}
+.fh h2 b{color:var(--over);margin-left:10px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.chip{font-size:12px;line-height:22px;font-weight:600;padding:0 10px;border-radius:999px;background:#ECE7DE;color:var(--ink2);white-space:nowrap}
+.chip.g{background:var(--done);color:var(--done-t)}
+.why{font-size:14px;line-height:22px;color:var(--ink2);max-width:980px;margin:0 0 18px}
+.why b{font-weight:700}
+.board{position:relative}
+.board svg{position:absolute;inset:0;overflow:visible}
+.n{position:absolute;width:var(--w);min-height:84px;border-radius:14px;padding:10px 12px 10px;font-size:13px;line-height:20px;font-weight:500;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px rgba(0,0,0,.06);display:flex;flex-direction:column;justify-content:center}
+.n .k{font-size:10.5px;line-height:15px;font-weight:600;color:var(--mute);margin-bottom:2px;letter-spacing:0}
+.n .t{font-weight:600}
+.n .s{font-size:12px;line-height:18px;color:var(--mute);margin-top:2px}
+.n .f{position:absolute;top:-9px;left:10px;font-size:10.5px;line-height:18px;font-weight:700;padding:0 7px;border-radius:999px;background:var(--ink);color:#fff}
+.n.start{background:var(--ink);color:#fff;border-radius:999px;box-shadow:none;text-align:center;padding:10px 18px}
+.n.start .k,.n.start .s{color:#B5AEA3}
+.n.screen{box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 24px -16px rgba(40,28,16,.45)}
+.n.screen .k::before{content:'';display:inline-block;width:10px;height:8px;border:1.5px solid var(--mute);border-radius:2px;margin-left:5px;vertical-align:-1px}
+.n.act{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink2)}
+.n.sys{background:var(--sys);box-shadow:none}
+.n.dec{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink);text-align:center}
+.n.dec .k::before{content:'◆ '}
+.n.warn{background:var(--care);box-shadow:inset 0 0 0 1px rgba(168,67,26,.25)}
+.n.warn .k{color:var(--over-t)}
+.n.err{background:var(--err);box-shadow:inset 0 0 0 1px rgba(158,43,30,.25)}
+.n.err .k{color:var(--err-t)}
+.n.end{background:var(--done);color:var(--done-t);box-shadow:inset 0 0 0 1px rgba(31,74,43,.2)}
+.n.end .k,.n.end .s{color:#3E6B4B}
+.lab{position:absolute;transform:translate(50%,-50%);font-size:11.5px;line-height:18px;font-weight:600;color:var(--ink2);background:var(--paper);padding:0 6px;border-radius:6px;white-space:nowrap}
+.note{font-size:12px;line-height:18px;color:var(--mute);margin-top:10px;max-width:1100px}
+.foot{margin-top:64px;font-size:12px;line-height:20px;color:var(--mute)}
+/* highlighted node ("you are here"), used when embedded in the prototype */
+.n.hl{outline:3px solid var(--over);outline-offset:4px;z-index:2}
+.n.hl::after{content:'اینجایی';position:absolute;top:-28px;right:0;background:var(--over);color:#fff;font-size:11px;line-height:20px;font-weight:700;padding:0 9px;border-radius:999px}
+/* embed: ?only=<flow index>[&thumb] — one flow, no page chrome */
+html.embed main{padding:20px 28px 28px}
+html.embed main>.eyebrow,html.embed main>h1,html.embed main>.lead,html.embed .foot{display:none}
+html.embed .legend{margin-bottom:8px;padding:10px 16px;max-width:none}
+html.embed section.flow{margin-top:8px;padding-top:0;border-top:0}
+html.embed .why{max-width:1200px}
+html.thumb,html.thumb body{height:100%}
+html.thumb main{padding:16px 12px;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+html.thumb .legend,html.thumb .fh,html.thumb .meta,html.thumb .why{display:none}
+html.thumb section.flow{margin:0}
+html.thumb .n.hl{outline-width:8px;outline-offset:6px}
+html.thumb .n.hl::after{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">پول‌نما · ۰۳ · جریان‌های کاربر</div>
+  <h1>جریان‌های کاربر</h1>
+  <p class="lead">شش جریان: اولین استفاده، سه قابلیت اصلی (ثبت، بودجه، گزارش) و دو جریانی که اعتماد را نگه می‌دارند: واردکردن صورت‌حساب و اصلاح اشتباه. هر شاخه‌ی خطا یک راه برگشت دارد، و هیچ جریانی با پنجره‌ی «مطمئنی؟» تمام نمی‌شود؛ جایش «برگرداندن» هست.</p>
+  <div class="legend">
+    <span><i style="background:var(--ink);border-radius:999px"></i>نقطه‌ی شروع</span>
+    <span><i style="background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)"></i>صفحه</span>
+    <span><i style="box-shadow:inset 0 0 0 1.5px var(--ink2)"></i>کار کاربر</span>
+    <span><i style="background:var(--sys)"></i>کار سیستم</span>
+    <span><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--ink)"></i>تصمیم</span>
+    <span><i style="background:var(--care)"></i>هشدار نرم (نارنجی)</span>
+    <span><i style="background:var(--err)"></i>خطای واقعی</span>
+    <span><i style="background:var(--done)"></i>پایان موفق</span>
+    <span><i style="background:var(--ink);width:22px;border-radius:999px"></i>یافته‌ی پژوهش (F1–F9)</span>
+  </div>
+  <div id="flows"></div>
+  <p class="foot">در همه‌ی جریان‌ها: Esc بدون ثبت می‌بندد، H مبلغ‌ها را پنهان می‌کند، و ثبت‌ها اول روی همین دستگاه ذخیره می‌شوند؛ پس بی‌اینترنت هم هیچ جریانی نمی‌شکند (F7). کلیدهای تک‌حرفی در تنظیمات خاموش‌شدنی‌اند (WCAG 2.1.4).</p>
+</main>
+
+<script>
+/* Layout: col 0 = right edge (RTL), rows go down. Nodes: [id, col, row, type, kicker, title, sub, finding] */
+const FLOWS = [
+{
+  no:'۰', title:'اولین استفاده', persona:'نگار، ۲۳ · سارا، ۲۹', goal:'دیدن ارزش قبل از هر ثبت‌نام', metric:'رسیدن به اولین ثبت زیر ۲ دقیقه',
+  why:'<b>چرا این شکل؟</b> ثبت‌نام اجباری و دیوار پرداخت بعد از ورود داده دلیل رها کردن بود (F9)، پس جریان بدون حساب کاربری شروع می‌شود. بودجه پیش‌فرض خاموش است، چون پیچیدگی یعنی رها کردن (F1).',
+  nodes:[
+    ['a',0,0,'start','شروع','باز کردن پول‌نما','بدون ثبت‌نام و کد تأیید','F9'],
+    ['b',1,0,'screen','معرفی · قدم ۱','سه کار، بدون حسابداری','«به حساب بانکی وصل نمی‌شویم»','F3'],
+    ['c',2,0,'act','قدم ۲','نوشتن درآمد ماه','زیرش: «۳۵ میلیون»','F7'],
+    ['d',3,0,'dec','تصمیم','درآمد ثابت یا متغیر؟'],
+    ['e',4,0,'sys','ثابت','سقف روزانه از درآمد ماه'],
+    ['e2',4,1,'sys','متغیر','سقف روزانه از پولی که واقعاً رسیده','','F4'],
+    ['f',5,0,'dec','قدم ۳','الان بودجه بگذاری؟','پیش‌فرض: «اول فقط ثبت کن»','F1'],
+    ['g',6,0,'screen','کیف · حالت خالی','کیف خالی + سه قدم بعدی','صفحه‌ی سفید نمی‌بینی'],
+    ['g2',6,1,'screen','بودجه','سقف برای چند دسته','بقیه «بدون سقف»'],
+    ['h',7,0,'end','پایان','اولین ثبت با N','← جریان ۱'],
+  ],
+  edges:[['a','b'],['b','c'],['c','d'],['b','f','رد شدن','over'],['d','e','ثابت'],['d','e2','متغیر'],['e','f'],['e2','f'],['f','g','نه، بعداً'],['f','g2','بله'],['g2','g'],['g','h']]
+},
+{
+  no:'۱', title:'ثبت سریع خرج', persona:'نگار · رضا، ۳۷', goal:'ثبت یک خرج بدون فکر کردن', metric:'زیر ۵ ثانیه، بدون موس',
+  why:'<b>چرا این شکل؟</b> ثبت دستی خسته‌کننده است (F2) و تومان صفر زیاد دارد (F7). سیستم به‌جای «خطا» حدس می‌زند: «۲۴۰ت» یعنی احتمالاً ۲۴۰ هزار، و ۸ برابر میانگین دسته یعنی احتمالاً یک صفر اضافه. هر دو با یک کلیک درست می‌شوند و جلوی ثبت را نمی‌گیرند.',
+  nodes:[
+    ['a',0,0,'start','از هر صفحه','کلید N یا دکمه‌ی «ثبت خرج»'],
+    ['b',1,0,'screen','ثبت سریع','مکان‌نما در فیلد مبلغ'],
+    ['c',2,0,'act','کار کاربر','تایپ مبلغ','«۲۴۰ هزار» و «۲٫۵ میلیون» هم قبول است','F7'],
+    ['d',3,0,'dec','تصمیم','مبلغ خواناست؟'],
+    ['d1',3,1,'warn','حدس','«۲۴۰ تومان؟ منظورت ۲۴۰ هزار است؟»','یک کلیک برای اصلاح'],
+    ['d2',3,2,'err','خطای ورودی','حرف به‌جای عدد','«فقط عدد بنویس»'],
+    ['e',4,0,'act','اختیاری','توضیح: «کافه»'],
+    ['f',5,0,'sys','کار سیستم','پیشنهاد دسته از روی توضیح','عوض کردن: Tab، بعد ۱ تا ۰','F2'],
+    ['g',6,0,'dec','تصمیم','مبلغ با الگوی این دسته جور است؟'],
+    ['g1',6,1,'warn','هشدار نرم','۸ برابر میانگین دسته','«یک صفر اضافه؟» اصلاح یا «همین درست است»','F7'],
+    ['h',7,0,'act','کار کاربر','Enter'],
+    ['i',8,0,'sys','کار سیستم','ذخیره روی همین دستگاه','بی‌اینترنت هم؛ بعداً همگام می‌شود','F3'],
+    ['j',9,0,'end','پایان','رسید کوچک «چاپ» می‌شود','برگرداندن تا ۱۰ ثانیه'],
+    ['j1',9,1,'sys','برگرداندن','ثبت برداشته شد','با هاور، شمارش می‌ایستد'],
+  ],
+  edges:[['a','b'],['b','c'],['c','d'],['d','e','بله'],['d','d1','واحد مشکوک'],['d','d2','نه'],['d1','e','اصلاح شد'],['d2','c','دوباره','back'],['e','f'],['f','g'],['g','h','بله'],['g','g1','نه'],['g1','h'],['h','i'],['i','j'],['j','j1','برگرداندن']]
+},
+{
+  no:'۲', title:'واردکردن صورت‌حساب اکسل', persona:'رضا، ۳۷', goal:'ثبت یکجای خرج‌های هفته', metric:'صفر ردیف تکراری',
+  why:'<b>چرا این شکل؟</b> پیامک بانک روی گوشی است و اپ روی دسکتاپ؛ اینترنت‌بانک اما روی دسکتاپ باز می‌شود. ریسک اصلی تکرار است: کسی که دستی ثبت کرده و بعد فایل می‌آورد، دوبار شمرده می‌شود (F3). پس تکراری‌ها پیش‌فرض کنار می‌روند و فایل روی دستگاه می‌ماند.',
+  nodes:[
+    ['a',0,0,'start','از تراکنش‌ها یا کیف','«واردکردن صورت‌حساب»'],
+    ['b',1,0,'screen','واردکردن · انتخاب','انتخاب بانک','راهنمای گرفتن اکسل از همان اینترنت‌بانک'],
+    ['c',2,0,'act','کار کاربر','کشیدن یا انتخاب فایل'],
+    ['d',3,0,'dec','تصمیم','اکسل یا CSV است؟'],
+    ['d1',3,1,'err','خطای واقعی','«این فایل PDF است»','«چیزی ثبت نشد» + راه گرفتن اکسل'],
+    ['e',4,0,'sys','کار سیستم','خواندن روی همین دستگاه','فایل نگه داشته نمی‌شود','F3'],
+    ['f',5,0,'sys','کار سیستم','پیدا کردن تکراری‌ها','همان مبلغ، تا ۲ روز فاصله → تیک برداشته','F3'],
+    ['g',6,0,'screen','واردکردن · بازبینی','فهرست ردیف‌ها با تیک','تعداد ثبت زنده به‌روز می‌شود'],
+    ['h',7,0,'dec','تصمیم','همه‌ی ردیف‌های تیک‌خورده دسته دارند؟'],
+    ['h1',7,1,'warn','هشدار نرم','ردیف بی‌دسته ثبت نمی‌شود','دسته بده یا تیکش را بردار','F2'],
+    ['i',8,0,'end','پایان','«۲۳ ردیف ثبت شد، ۳ تکراری کنار رفت»'],
+  ],
+  edges:[['a','b'],['b','c'],['c','d'],['d','e','بله'],['d','d1','نه'],['d1','c','فایل دیگر','back'],['e','f'],['f','g'],['g','h','ثبت'],['h','i','بله'],['h','h1','نه'],['h1','h','دسته داد']]
+},
+{
+  no:'۳', title:'تعیین و پیگیری بودجه', persona:'سارا، ۲۹ · نگار، ۲۳', goal:'دانستن اینکه از امروز روزی چقدر', metric:'عدد مانده و سقف روزانه در نگاه اول',
+  why:'<b>چرا این شکل؟</b> فرم خالی بودجه دلیل رها کردن است (F1)، پس سه پیشنهاد از خرج ماه پیش می‌آید. عبور از سقف نارنجی است، نه قرمز: قرمز شدن باعث حذف اپ می‌شد (F5). هر عدد کارت تا تراکنش‌هایش دنبال‌شدنی است (F3).',
+  nodes:[
+    ['a',0,0,'start','شروع','تب «بودجه»'],
+    ['b',1,0,'dec','تصمیم','این ماه سقف داری؟'],
+    ['b1',1,1,'screen','بودجه · خالی','سه پیشنهاد از خرج ماه پیش','نه فرم خالی','F1'],
+    ['b2',2,1,'act','کار کاربر','پذیرفتن یا تغییر سقف‌ها'],
+    ['b3',3,1,'dec','تصمیم','جمع سقف‌ها از درآمد بیشتر است؟'],
+    ['b4',3,2,'warn','هشدار نرم','«جمع از درآمد بیشتر است»','ذخیره ممکن است، جلویش را نمی‌گیریم','F4'],
+    ['c',4,0,'screen','بودجه','مانده + سرعت خرج + کارت دسته‌ها','سقف روزانه: «از امروز روزی ۳۴۰ هزار»'],
+    ['d',5,0,'dec','وضعیت هر کارت','خرج نسبت به سقف و سرعت ماه'],
+    ['d0',6,0,'sys','سفید','روی مسیر'],
+    ['d1',6,1,'warn','هلویی','مراقب باش','۹۰٪ سقف، یا ۱۵٪ جلوتر از سرعت ماه'],
+    ['d2',6,2,'warn','نارنجی، نه قرمز','بالای سقف','بدون سرزنش؛ سقف روزانه دوباره حساب می‌شود','F5'],
+    ['e',7,0,'act','کار کاربر','کلیک روی کارت «رستوران و کافه»'],
+    ['f',8,0,'screen','تراکنش‌ها · فیلترشده','۵ تراکنشی که ۲ میلیون و ۱۸۰ هزار را می‌سازند','','F3'],
+    ['g',9,0,'end','پایان','اصلاح یک ردیف = کارت به‌روز','← جریان ۵'],
+  ],
+  edges:[['a','b'],['b','c','بله'],['b','b1','نه'],['b1','b2'],['b2','b3','ذخیره'],['b3','c','نه'],['b3','b4','بله'],['b4','c'],['c','d'],['d','d0'],['d','d1'],['d','d2'],['d0','e'],['d1','e'],['d2','e'],['e','f'],['f','g']]
+},
+{
+  no:'۴', title:'گزارش و اشتراک با لینک', persona:'رضا، ۳۷', goal:'فهمیدن ماه و نشان دادنش به همسر', metric:'جواب «یعنی چه» در یک جمله',
+  why:'<b>چرا این شکل؟</b> گزارش باید بگوید «یعنی چه» (F6)، پس جمله قبل از نمودار است. با کمتر از ۷ روز ثبت، گزارش گمراه‌کننده نمی‌سازیم. اشتراک برای یک نفر مشخص است و ریز خریدها پیش‌فرض خاموش است؛ با برداشتن دسترسی یا تمام شدن مهلت، نسخه‌ی روی سرور پاک می‌شود.',
+  nodes:[
+    ['a',0,0,'start','شروع','تب «گزارش‌ها»'],
+    ['b',1,0,'dec','تصمیم','دست‌کم ۷ روز ثبت؟'],
+    ['b1',1,1,'screen','گزارش · زود است','نمودار با ماه‌های خط‌چین','«۳ از ۷ روز» + ثبت خرج امروز'],
+    ['b2',2,1,'end','پایان','← جریان ۱'],
+    ['c',2,0,'screen','گزارش‌ها','اول جمله‌ی «یعنی چه»، بعد نمودار ۶ ماه','آذر ناتمام: ستون هاشورخورده','F6'],
+    ['d',3,0,'act','کار کاربر','انتخاب ماه، هاور روی دونات دسته‌ها'],
+    ['e',4,0,'dec','تصمیم','خروجی برای چه کسی؟'],
+    ['e1',4,1,'end','برای خودم','PDF یک‌صفحه‌ای یا اکسل'],
+    ['f',5,0,'act','گیرنده چه ببیند','جمع، سه دسته، نمودار','ریز خریدها پیش‌فرض خاموش'],
+    ['g',6,0,'act','با چه کسی','موبایل یا ایمیل','فقط همان نفر با ورود می‌بیند'],
+    ['h',7,0,'act','تا کی','۷ روز، ۳۰ روز، یا یک بار دیدن'],
+    ['i',8,0,'sys','کار سیستم','نسخه‌ی رمزگذاری‌شده‌ی خلاصه','در لحظه‌ی ساخت ثابت می‌شود','F3'],
+    ['j',9,0,'end','پایان','کپی لینک','«برداشتن دسترسی» همیشه کنارش'],
+  ],
+  edges:[['a','b'],['b','c','بله'],['b','b1','نه'],['b1','b2'],['c','d'],['d','e'],['e','f','یک نفر'],['e','e1','خودم'],['f','g'],['g','h'],['h','i','ساختن لینک'],['i','j']]
+},
+{
+  no:'۵', title:'اصلاح و حذف تراکنش', persona:'رضا، ۳۷', goal:'درست کردن اشتباه بدون ترس', metric:'صفر اطلاعات گم‌شده',
+  why:'<b>چرا این شکل؟</b> اپ قبلی رضا بعد از به‌روزرسانی اطلاعاتش را پاک کرد (F3، F8). پس خطا هم «اطلاعاتت روی همین دستگاه است» می‌گوید، ویرایش در ستون کناری می‌ماند و صفحه عوض نمی‌شود، و حذف به‌جای «مطمئنی؟» برگرداندن دارد.',
+  nodes:[
+    ['a',0,0,'start','شروع','تب «تراکنش‌ها»'],
+    ['b',1,0,'dec','تصمیم','اطلاعات آماده است؟'],
+    ['b1',1,1,'sys','در حال بارگذاری','اسکلت صفحه','نه آیکن چرخان'],
+    ['b2',1,2,'err','خطای واقعی','«اطلاعاتت روی همین دستگاه است»','دکمه‌ی تلاش دوباره','F3'],
+    ['c',2,0,'dec','تصمیم','تراکنشی هست؟'],
+    ['c1',2,1,'screen','تراکنش‌ها · خالی','«اولین خرجت را ثبت کن»','N یا واردکردن اکسل'],
+    ['d',3,0,'screen','تراکنش‌ها','یک رسید برای هر روز','فیلتر نوع و دسته با هم'],
+    ['e',4,0,'act','کار کاربر','کلیک روی ردیف'],
+    ['f',5,0,'screen','پنل ویرایش','رسید کامل در ستون کناری','بدون پنجره‌ی جدید'],
+    ['g',6,0,'dec','تصمیم','ویرایش یا حذف؟'],
+    ['h',7,0,'act','ویرایش','تغییر عنوان، دسته، مبلغ'],
+    ['h1',7,1,'sys','حذف','نوار تیره + برگرداندن ۱۰ ثانیه','بدون «مطمئنی؟»','F8'],
+    ['i',8,0,'end','پایان','ردیف و جمع روز به‌روز می‌شود','کارت بودجه هم'],
+  ],
+  edges:[['a','b'],['b','c','بله'],['b','b1','هنوز نه'],['b','b2','خطا'],['b1','c'],['b2','b1','تلاش دوباره'],['c','d','بله'],['c','c1','نه'],['d','e'],['e','f'],['f','g'],['g','h','ویرایش'],['g','h1','حذف'],['h','i','ذخیره'],['h1','i']]
+}
+];
+
+const W=176, CW=224, RH=128, PADT=14;
+const root=document.getElementById('flows');
+const NS='http://www.w3.org/2000/svg';
+
+FLOWS.forEach(F=>{
+  const sec=document.createElement('section'); sec.className='flow';
+  sec.innerHTML=`<div class="fh"><h2><b>${F.no}</b>${F.title}</h2></div>
+    <div class="meta"><span class="chip">پرسونا: ${F.persona}</span><span class="chip">هدف: ${F.goal}</span><span class="chip g">معیار موفقیت: ${F.metric}</span></div>
+    <p class="why">${F.why}</p>`;
+  const cols=Math.max(...F.nodes.map(n=>n[1]))+1, rows=Math.max(...F.nodes.map(n=>n[2]))+1;
+  const BW=(cols-1)*CW+W, BH=PADT+(rows-1)*RH+96+28;
+  const board=document.createElement('div'); board.className='board'; board.style.width=BW+'px'; board.style.height=BH+'px';
+  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('width',BW); svg.setAttribute('height',BH);
+  svg.innerHTML='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B3833"/></marker></defs>';
+  board.appendChild(svg); sec.appendChild(board); root.appendChild(sec);
+  const box={};
+  F.nodes.forEach(([id,c,r,type,k,t,s,f])=>{
+    const el=document.createElement('div'); el.className='n '+type; el.style.setProperty('--w',W+'px'); el.dataset.id=id;
+    el.style.right=(c*CW)+'px'; el.style.top=(PADT+r*RH)+'px';
+    el.innerHTML=(f?`<span class="f">${f}</span>`:'')+(k?`<div class="k">${k}</div>`:'')+`<div class="t">${t}</div>`+(s?`<div class="s">${s}</div>`:'');
+    board.appendChild(el);
+  });
+  // measure after insert
+  requestAnimationFrame(()=>{
+    const bb=board.getBoundingClientRect();
+    [...board.querySelectorAll('.n')].forEach((el,i)=>{
+      const r=el.getBoundingClientRect(); const id=F.nodes[i][0];
+      box[id]={l:r.left-bb.left,r:r.right-bb.left,t:r.top-bb.top,b:r.bottom-bb.top,cy:r.top-bb.top+42,cx:(r.left+r.right)/2-bb.left,c:F.nodes[i][1],row:F.nodes[i][2]};
+    });
+    const maxB=Math.max(...Object.values(box).map(b=>b.b));
+    board.style.height=(maxB+40)+'px'; svg.setAttribute('height',maxB+40);
+    const out={}; // count outgoing per source for stagger
+    F.edges.forEach(([a,b,lab,mode])=>{
+      const A=box[a],B=box[b]; let d, lx, ly;
+      if(mode==='back'){ // route below, then up into target bottom
+        const yb=Math.max(A.b,B.b)+18;
+        const xa=A.cx-(A.cx>B.cx?18:-18), xb=B.cx+(A.cx>B.cx?18:-18);
+        if(A.c===B.c){ // same column: side loop on the left
+          const x=A.l-16; d=`M${A.l},${A.cy} H${x} V${B.cy} H${B.l}`; lx=x-2; ly=(A.cy+B.cy)/2;
+        } else { d=`M${A.cx},${A.b} V${yb} H${B.cx} V${B.b}`; lx=(A.cx+B.cx)/2; ly=yb; }
+      } else if(mode==='over'){ // skip forward along top
+        const y=Math.min(A.t,B.t)-22+(PADT>0?0:0);
+        d=`M${A.cx},${A.t} V${y} H${B.cx} V${B.t}`; lx=(A.cx+B.cx)/2; ly=y;
+      } else if(A.c===B.c && B.row<A.row){ // straight up (return)
+        d=`M${A.cx-16},${A.t} V${B.b}`; lx=A.cx-16; ly=(A.t+B.b)/2;
+      } else if(A.c===B.c && B.row-A.row>1){ // skip down along the right side
+        const x=A.r+14; d=`M${A.r},${A.cy+14} H${x} V${B.cy} H${B.r}`; lx=x; ly=(A.cy+B.cy)/2+20;
+      } else if(A.c===B.c){ // straight down
+        d=`M${A.cx+16},${A.b} V${B.t}`; lx=A.cx+16; ly=(A.b+B.t)/2;
+      } else if(A.row===B.row){
+        d=`M${A.l},${A.cy} H${B.r}`; lx=(A.l+B.r)/2; ly=A.cy-11;
+      } else if(B.row>A.row){ // down then left into right side
+        const x=A.l-((A.l-B.r)/2); d=`M${A.l},${A.cy} H${x} V${B.cy} H${B.r}`; lx=x; ly=(A.cy+B.cy)/2;
+        if(A.c+1===B.c){ d=`M${A.l},${A.cy} H${x} V${B.cy} H${B.r}`; }
+      } else { // up-merge: from left side of lower node to right side of upper node
+        const x=A.l-((A.l-B.r)/2); d=`M${A.l},${A.cy} H${x} V${B.cy} H${B.r}`; lx=x; ly=(A.cy+B.cy)/2;
+      }
+      const p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('fill','none');
+      p.setAttribute('stroke','#3B3833'); p.setAttribute('stroke-width','1.4'); p.setAttribute('marker-end','url(#ar)');
+      if(mode==='back'||mode==='over') p.setAttribute('stroke-dasharray','4 4');
+      svg.appendChild(p);
+      if(lab){ const L=document.createElement('div'); L.className='lab'; L.textContent=lab; L.style.right=(BW-lx)+'px'; L.style.top=ly+'px'; board.appendChild(L); }
+    });
+  });
+});
+
+// Embed mode for the prototype sidebar. ?only=N shows one flow; &thumb drops the text; #<node id> marks "you are here".
+// The page fits itself to the frame width; the parent can send {fit:false} for actual size.
+(function(){
+  const q=new URLSearchParams(location.search); if(!q.has('only')) return;
+  const only=+q.get('only')||0, thumb=q.has('thumb'); let fit=true;
+  const de=document.documentElement; de.classList.add('embed'); if(thumb) de.classList.add('thumb');
+  [...document.querySelectorAll('section.flow')].forEach((x,k)=>{ if(k!==only) x.remove(); });
+  function size(){ const b=document.querySelector('.board'); if(!b) return; const w=Math.max(b.offsetWidth+(thumb?24:56), thumb?0:document.querySelector('.why').offsetWidth+56); de.style.zoom=fit?Math.min(1,innerWidth/w):1; }
+  function hl(){ const id=decodeURIComponent(location.hash.slice(1)); document.querySelectorAll('.n.hl').forEach(n=>n.classList.remove('hl'));
+    const n=id&&document.querySelector('.n[data-id="'+id+'"]'); if(n){ n.classList.add('hl'); if(!thumb&&!fit) n.scrollIntoView({block:'center',inline:'center'}); } }
+  addEventListener('hashchange',hl); addEventListener('resize',size);
+  addEventListener('message',e=>{ if(e.data&&typeof e.data.fit==='boolean'){ fit=e.data.fit; size(); hl(); } });
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&parent!==window) parent.postMessage({ppClose:1},'*'); });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ size(); hl(); }));
+})();
+</script>
+</body>
+</html>

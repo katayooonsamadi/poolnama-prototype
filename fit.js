@@ -1,10 +1,13 @@
 // Fit the 1360x1100 prototype stage to the browser window: no scrolling, centered.
 (function () {
-  const W = 1360, H = 1100;
+  const H = 1100;
+  // width follows the stage: 1720 with the flows sidebar, 1360 when it is collapsed
+  const width = () => { const r = document.getElementById('pp-root'); return (r && parseFloat(r.style.width)) || 1720; };
   const css = document.createElement('style');
   css.textContent = 'html,body{margin:0;height:100%;overflow:hidden;background:#1C1A17}';
   document.head.appendChild(css);
   function fit() {
+    const W = width();
     const s = Math.min(innerWidth / W, innerHeight / H);
     const de = document.documentElement;
     de.style.zoom = s;
@@ -15,4 +18,6 @@
   }
   addEventListener('resize', fit);
   fit();
+  // the stage renders after this script runs: refit once it exists
+  let n = 0; const iv = setInterval(() => { fit(); if (document.getElementById('pp-root') || ++n > 40) clearInterval(iv); }, 100);
 })();
